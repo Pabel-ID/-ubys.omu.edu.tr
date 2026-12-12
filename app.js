@@ -434,11 +434,5 @@ document.querySelectorAll(".side-menu a").forEach((link) => {
   });
 });
 
-const savedUser = localStorage.getItem("ubys_active_user");
-if (savedUser) {
-  try {
-    renderPortal(JSON.parse(savedUser));
-  } catch (_) {
-    localStorage.removeItem("ubys_active_user");
-  }
-}
+localStorage.removeItem("ubys_active_user");
+renderLogin();

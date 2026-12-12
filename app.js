@@ -10,24 +10,8 @@ const DEMO_USERS = [
 const TERM_LABEL = "2026 - Güz";
 const COURSES_2026_GUZ = [
   {
-    code: "DERS101",
-    name: "Örnek Ders I",
-    credit: "2,00",
-    ects: "2,00",
-    coordinator: "",
-    attendance: "Devamlı",
-    passingGrade: "0",
-    hbn: "",
-    status: "Durumu\nNetleşmemiş",
-    skill: "",
-    exams: [
-      { label: "Vize", value: "Girmedi" },
-      { label: "Final", value: "Girmedi" }
-    ]
-  },
-  {
-    code: "DERS102",
-    name: "Örnek Ders II",
+    code: "PSİ301",
+    name: "KİŞİLİK KURAMLARI",
     credit: "3,00",
     ects: "5,00",
     coordinator: "",
@@ -38,16 +22,14 @@ const COURSES_2026_GUZ = [
     skill: "",
     exams: [
       { label: "Vize", value: "Girmedi" },
-      { label: "Ara Sınav", value: "Girmedi" },
-      { label: "Quiz", value: "Girmedi" },
       { label: "Final", value: "Girmedi" }
     ]
   },
   {
-    code: "DERS201",
-    name: "Örnek Analiz Dersi",
+    code: "PSİ303",
+    name: "BİLİŞSEL PSİKOLOJİ",
     credit: "3,00",
-    ects: "4,00",
+    ects: "5,00",
     coordinator: "",
     attendance: "Devamlı",
     passingGrade: "0",
@@ -56,7 +38,70 @@ const COURSES_2026_GUZ = [
     skill: "",
     exams: [
       { label: "Vize", value: "Girmedi" },
-      { label: "Ödev", value: "Girmedi" },
+      { label: "Final", value: "Girmedi" }
+    ]
+  },
+  {
+    code: "PSİ305",
+    name: "PSİKOPATOLOJİ",
+    credit: "3,00",
+    ects: "5,00",
+    coordinator: "",
+    attendance: "Devamlı",
+    passingGrade: "0",
+    hbn: "",
+    status: "Durumu\nNetleşmemiş",
+    skill: "",
+    exams: [
+      { label: "Vize", value: "Girmedi" },
+      { label: "Final", value: "Girmedi" }
+    ]
+  },
+  {
+    code: "PSİ307",
+    name: "PSİKOLOJİK TESTLER",
+    credit: "2,00",
+    ects: "5,00",
+    coordinator: "",
+    attendance: "Devamlı",
+    passingGrade: "0",
+    hbn: "",
+    status: "Durumu\nNetleşmemiş",
+    skill: "",
+    exams: [
+      { label: "Vize", value: "Girmedi" },
+      { label: "Final", value: "Girmedi" }
+    ]
+  },
+  {
+    code: "PSİ325",
+    name: "SOSYAL PSİKOLOJİDE SEÇME KONULAR I",
+    credit: "2,00",
+    ects: "5,00",
+    coordinator: "",
+    attendance: "Devamlı",
+    passingGrade: "0",
+    hbn: "",
+    status: "Durumu\nNetleşmemiş",
+    skill: "",
+    exams: [
+      { label: "Vize", value: "Girmedi" },
+      { label: "Final", value: "Girmedi" }
+    ]
+  },
+  {
+    code: "PSİ331",
+    name: "KLİNİK GÖRÜŞME VE UYGULAMA",
+    credit: "2,00",
+    ects: "5,00",
+    coordinator: "",
+    attendance: "Devamlı",
+    passingGrade: "0",
+    hbn: "",
+    status: "Durumu\nNetleşmemiş",
+    skill: "",
+    exams: [
+      { label: "Vize", value: "Girmedi" },
       { label: "Final", value: "Girmedi" }
     ]
   }

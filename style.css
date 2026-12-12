@@ -683,8 +683,44 @@ body.portal-active {
 }
 
 .grades-content {
-  padding: 10px 14px 36px;
+  padding: 8px 14px 36px;
   background: #ffffff;
+}
+
+.grades-breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-bottom: 8px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid #e5e9ed;
+  font-size: 11px;
+}
+
+.breadcrumb-program {
+  font-weight: 700;
+  color: #4f81bd;
+  margin-right: 4px;
+}
+
+.breadcrumb-link {
+  color: #666666;
+  text-decoration: none;
+  font-size: 11px;
+}
+
+.breadcrumb-link.active {
+  color: #333333;
+  font-weight: 500;
+}
+
+.breadcrumb-link:hover {
+  text-decoration: underline;
+}
+
+.breadcrumb-sep {
+  color: #999999;
 }
 
 .term-header-row {

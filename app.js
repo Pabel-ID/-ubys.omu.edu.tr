@@ -2,7 +2,7 @@ const DEMO_USERS = [
   {
     username: "24140399",
     password: "Kubra2004",
-    fullName: "KÜBRA"
+    fullName: "KÜBRA ER"
   }
 ];
 
@@ -158,7 +158,7 @@ const moduleSearchInput = document.getElementById("moduleSearchInput");
 const moduleList = document.getElementById("moduleList");
 const logoutBtn = document.getElementById("logoutBtn");
 const portalStudentName = document.getElementById("portalStudentName");
-const profileAvatar = document.getElementById("profileAvatar");
+const profileFallback = document.getElementById("profileFallback");
 const addWidgetBtn = document.getElementById("addWidgetBtn");
 const widgetContainer = document.getElementById("widgetContainer");
 const portalNotice = document.getElementById("portalNotice");
@@ -273,7 +273,9 @@ function renderPortal(user) {
   loginView.classList.add("hidden");
   portalView.classList.remove("hidden");
   portalStudentName.textContent = user.fullName;
-  profileAvatar.textContent = getInitials(user.fullName) || "KÜ";
+  if (profileFallback) {
+    profileFallback.textContent = getInitials(user.fullName) || "KE";
+  }
   renderModules("");
   switchSection("dashboard");
 }

@@ -114,6 +114,11 @@ const COURSES_2026_GUZ = [
 
 const MODULES = [
   {
+    title: "ANASAYFA",
+    expanded: false,
+    items: [{ label: "- Anasayfa", target: "dashboard" }]
+  },
+  {
     title: "ÖĞRENCİ SİSTEMİ",
     expanded: true,
     items: [

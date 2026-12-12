@@ -528,45 +528,13 @@ body.portal-active {
   color: #b52b27;
 }
 
-.profile-header-row {
-  display: flex;
-  align-items: center;
-  padding: 6px 24px 6px 4px;
-  margin-bottom: 10px;
-  min-height: 36px;
-}
 
-.profile-photo-box {
-  flex: 0 0 46px;
-  width: 46px;
-  height: 58px;
-  border-radius: 0;
-  overflow: hidden;
-  border: 1px solid #d5dbe2;
-  background: #ffffff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
 
-.profile-photo-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center top;
-  display: block;
-  border-radius: 0;
-}
 
-.profile-name {
-  flex: 1;
-  font-size: 11px;
-  font-weight: 700;
-  color: #3c4043;
-  letter-spacing: 0.2px;
-  text-align: left;
-  white-space: nowrap;
-}
+
+
+
+
 
 .role-selector-row {
   display: flex;
@@ -1081,4 +1049,43 @@ body.portal-active {
   .btn-row {
     grid-template-columns: 1fr;
   }
+}
+
+
+.profile-header-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 24px 6px 2px;
+  margin-bottom: 12px;
+}
+
+.profile-oval-frame {
+  flex: 0 0 58px;
+  width: 58px;
+  height: 76px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.profile-oval-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+.profile-name {
+  flex: 1;
+  font-size: 13px;
+  font-weight: 700;
+  color: #3c4043;
+  letter-spacing: 0.2px;
+  text-align: left;
+  white-space: nowrap;
 }

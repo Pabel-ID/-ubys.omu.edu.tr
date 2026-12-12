@@ -123,6 +123,15 @@
         <div class="profile-box">
           <button type="button" class="logout-icon-btn" id="logoutBtn" title="Çıkış Yap">⏻</button>
           <div class="profile-header-row">
+            <div class="profile-oval-frame" id="profileAvatar">
+              <img
+                id="studentAvatarImg"
+                src="avatar.svg"
+                alt="KÜBRA ER"
+                class="profile-oval-img"
+                onerror="if(!this.dataset.f1){this.dataset.f1='1';this.src='avatar.png';}"
+              />
+            </div>
             <div class="profile-name" id="portalStudentName">KÜBRA ER</div>
           </div>
           <div class="role-selector-row">

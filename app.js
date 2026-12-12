@@ -167,7 +167,6 @@ const courseSearchInput = document.getElementById("courseSearchInput");
 const backToDashboardBtn = document.getElementById("backToDashboardBtn");
 const breadcrumbDerslerim = document.getElementById("breadcrumbDerslerim");
 const termTitle = document.getElementById("termTitle");
-const footerBadge = document.getElementById("footerBadge");
 
 function showNotice(text) {
   portalNotice.textContent = text;
@@ -184,18 +183,15 @@ function switchSection(sectionName) {
     portalSidebar.classList.add("hidden");
     portalBody.classList.add("grades-fullwidth");
     studentInfoSection.classList.remove("hidden");
-    footerBadge.textContent = "ÖĞRENCİ BİLGİ EKRANI*";
   } else if (sectionName === "grades") {
     portalSidebar.classList.add("hidden");
     portalBody.classList.add("grades-fullwidth");
     gradesSection.classList.remove("hidden");
-    footerBadge.textContent = "Ders İşlemlerim";
     renderGradesTable(courseSearchInput ? courseSearchInput.value : "");
   } else {
     portalBody.classList.remove("grades-fullwidth");
     portalSidebar.classList.remove("hidden");
     dashboardSection.classList.remove("hidden");
-    footerBadge.textContent = "Ondokuz Mayıs Üniversitesi";
   }
 }
 
@@ -230,7 +226,8 @@ function renderGradesTable(filterText = "") {
     `;
     gradesTableBody.appendChild(mainTr);
 
-    course.exams.forEach((exam, idx) => {
+    const onlyExams = course.exams.filter((ex) => ex.label === "Vize" || ex.label === "Final");
+    onlyExams.forEach((exam, idx) => {
       const subTr = document.createElement("tr");
       subTr.className = idx % 2 === 1 ? "exam-row alt" : "exam-row";
       subTr.innerHTML = `

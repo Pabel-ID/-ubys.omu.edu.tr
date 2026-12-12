@@ -6,7 +6,6 @@ const DEMO_USERS = [
   }
 ];
 
-// Dersleri ve notları buradan kolayca değiştirebilirsin
 const TERM_LABEL = "2026 - Güz";
 const COURSES_2026_GUZ = [
   {
@@ -117,18 +116,12 @@ const MODULES = [
       { label: "- - Anketler", target: "dashboard" }
     ]
   },
-  {
-    title: "ÖĞRENCİ BİLGİ SİSTEMİ",
-    expanded: true,
-    items: [
-      { label: "- Not ve Dönem Bilgileri", target: "grades" }
-    ]
-  },
+  { title: "ÖĞRENCİ BİLGİ SİSTEMİ", expanded: false, items: [{ label: "- Not ve Dönem Bilgileri", target: "grades" }] },
   { title: "ELEKTRONİK BELGE YÖNETİM SİSTEMİ", expanded: false, items: [{ label: "- Dilekçe İşlemleri", target: "dashboard" }] },
   { title: "AKADEMİK PERFORMANS BİLGİ SİSTEMİ", expanded: false, items: [{ label: "- Akademik Özet", target: "dashboard" }] },
   { title: "BAP İŞLEMLERİ", expanded: false, items: [{ label: "- Proje Başvuruları", target: "dashboard" }] },
   { title: "UBYS Akademi", expanded: false, items: [{ label: "- Eğitimlerim", target: "dashboard" }] },
-  { title: "AYRILMA / KAYIT SÜREÇ TAKİBİ", expanded: false, items: [{ label: "- Süreç Durumu", target: "dashboard" }] },
+  { title: "AYRILIŞ SÜREÇ TAKİBİ SİSTEMİ", expanded: false, items: [{ label: "- Süreç Durumu", target: "dashboard" }] },
   { title: "TOPLUMSAL KATKI KOORDİNATÖRLÜĞÜ", expanded: false, items: [{ label: "- Etkinlikler", target: "dashboard" }] },
   { title: "BAŞVURU İŞLEMLERİ", expanded: false, items: [{ label: "- Başvurularım", target: "dashboard" }] },
   { title: "TEKNOLOJİ TRANSFER OFİSİ", expanded: false, items: [{ label: "- TTO Duyurular", target: "dashboard" }] },
@@ -158,7 +151,6 @@ const moduleSearchInput = document.getElementById("moduleSearchInput");
 const moduleList = document.getElementById("moduleList");
 const logoutBtn = document.getElementById("logoutBtn");
 const portalStudentName = document.getElementById("portalStudentName");
-const profileFallback = document.getElementById("profileFallback");
 const addWidgetBtn = document.getElementById("addWidgetBtn");
 const widgetContainer = document.getElementById("widgetContainer");
 const portalNotice = document.getElementById("portalNotice");
@@ -176,15 +168,6 @@ const backToDashboardBtn = document.getElementById("backToDashboardBtn");
 const breadcrumbDerslerim = document.getElementById("breadcrumbDerslerim");
 const termTitle = document.getElementById("termTitle");
 const footerBadge = document.getElementById("footerBadge");
-
-function getInitials(name) {
-  return name
-    .split(" ")
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((part) => part[0])
-    .join("");
-}
 
 function showNotice(text) {
   portalNotice.textContent = text;
@@ -212,7 +195,7 @@ function switchSection(sectionName) {
     portalBody.classList.remove("grades-fullwidth");
     portalSidebar.classList.remove("hidden");
     dashboardSection.classList.remove("hidden");
-    footerBadge.textContent = "Üniversite Bilgi Yönetim Sistemi";
+    footerBadge.textContent = "Ondokuz Mayıs Üniversitesi";
   }
 }
 
@@ -273,9 +256,6 @@ function renderPortal(user) {
   loginView.classList.add("hidden");
   portalView.classList.remove("hidden");
   portalStudentName.textContent = user.fullName;
-  if (profileFallback) {
-    profileFallback.textContent = getInitials(user.fullName) || "KE";
-  }
   renderModules("");
   switchSection("dashboard");
 }
@@ -322,7 +302,7 @@ function renderModules(filterText) {
     parentBtn.type = "button";
     parentBtn.className = "drawer-parent-btn";
     const isOpen = query ? true : mod.expanded;
-    parentBtn.innerHTML = `<span>${mod.title}</span><span>${isOpen ? "⌄" : "‹"}</span>`;
+    parentBtn.innerHTML = `<span>${mod.title}</span><span class="drawer-arrow">${isOpen ? "⌄" : "‹"}</span>`;
 
     parentBtn.addEventListener("click", () => {
       mod.expanded = !mod.expanded;

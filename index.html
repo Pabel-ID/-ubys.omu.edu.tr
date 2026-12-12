@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Üniversite Bilgi Yönetim Sistemi</title>
+  <title>Ondokuz Mayıs Üniversitesi - Bilgi Yönetim Sistemi</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body class="login-page">
@@ -79,7 +79,7 @@
     </main>
 
     <footer class="bottom-bar">
-      <div class="copyright">Üniversite Bilgi Yönetim Sistemi © 2026 ÜBYS. Tüm Hakları Saklıdır.</div>
+      <div class="copyright">Ondokuz Mayıs Üniversitesi © 2026 ÜBYS. Tüm Hakları Saklıdır.</div>
       <a href="#kurumsal-degerlendirme" class="eval-link">Kurumsal Değerlendirme</a>
     </footer>
   </div>
@@ -91,12 +91,12 @@
         <button type="button" class="portal-hamburger" id="toggleSidebarBtn" aria-label="Menüyü Aç/Kapat">☰</button>
       </div>
       <div class="portal-topbar-right">
-        <span title="Bildirim">🌐</span>
-        <span title="Takvim">📅</span>
+        <span class="topbar-icon" title="Dil / Bölge">🌐</span>
+        <span class="topbar-icon" title="Takvim">📅</span>
         <span class="badge-wrap" title="Mesajlar">✉<i class="mini-badge">0</i></span>
         <span class="badge-wrap" title="Anketler">⚑<i class="mini-badge">0</i></span>
-        <span title="Güvenlik">🔒</span>
-        <span title="Uygulamalar">▦</span>
+        <span class="topbar-icon" title="Güvenlik">🔒</span>
+        <span class="topbar-icon" title="Uygulamalar">▦</span>
       </div>
     </header>
 
@@ -118,7 +118,7 @@
       <aside class="portal-sidebar" id="portalSidebar">
         <div class="profile-box">
           <button type="button" class="logout-icon-btn" id="logoutBtn" title="Çıkış Yap">⏻</button>
-          <div class="profile-identity-row">
+          <div class="profile-header-row">
             <div class="profile-avatar" id="profileAvatar">
               <img
                 id="studentAvatarImg"
@@ -142,21 +142,21 @@
         <div class="side-card">
           <div class="side-card-title">Kişisel</div>
           <ul class="side-menu">
-            <li><a href="#mesajlar" data-action="Mesajlar">✉ Mesajlar <span class="count-pill">0</span></a></li>
-            <li><a href="#anketler" data-action="Anketler">≡ Anketler <span class="count-pill">0</span></a></li>
-            <li><a href="#hsp-ayar" data-action="Hsp.Ayar">👤 Hsp.Ayar</a></li>
-            <li><a href="#portal-ayarlari" data-action="Kullanıcı Portal Ayarları">⚙ Kullanıcı Portal Ayarları</a></li>
+            <li><a href="#mesajlar" data-action="Mesajlar"><span class="side-menu-left"><span class="side-ico">✉</span> Mesajlar</span><span class="count-pill">0</span></a></li>
+            <li><a href="#anketler" data-action="Anketler"><span class="side-menu-left"><span class="side-ico">≡</span> Anketler</span><span class="count-pill">0</span></a></li>
+            <li><a href="#hsp-ayar" data-action="Hsp.Ayar"><span class="side-menu-left"><span class="side-ico">👤</span> Hsp.Ayar</span></a></li>
+            <li><a href="#portal-ayarlari" data-action="Kullanıcı Portal Ayarları"><span class="side-menu-left"><span class="side-ico">⚙</span> Kullanıcı Portal Ayarları</span></a></li>
           </ul>
         </div>
 
         <div class="side-card">
           <div class="side-card-title">Hızlı Linkler</div>
           <ul class="side-menu">
-            <li><a href="#rehber" data-action="Telefon Rehberi">📞 Telefon Rehberi</a></li>
-            <li><a href="#web" data-action="Web Sayfası">🔗 Web Sayfası</a></li>
-            <li><a href="#destek" data-action="ÜBYS Destek">ⓘ ÜBYS Destek</a></li>
-            <li><a href="#degerlendirme" data-action="Kurumsal Değerlendirme">📊 Kurumsal Değerlendirme</a></li>
-            <li><a href="#parola" data-action="Parola İşlemleri">🔗 Parola İşlemleri</a></li>
+            <li><a href="#rehber" data-action="Telefon Rehberi"><span class="side-menu-left"><span class="side-ico">📞</span> Telefon Rehberi</span></a></li>
+            <li><a href="#web" data-action="Web Sayfası"><span class="side-menu-left"><span class="side-ico">🔗</span> Web Sayfası</span></a></li>
+            <li><a href="#destek" data-action="ÜBYS Destek"><span class="side-menu-left"><span class="side-ico">ⓘ</span> ÜBYS Destek</span></a></li>
+            <li><a href="#degerlendirme" data-action="Kurumsal Değerlendirme"><span class="side-menu-left"><span class="side-ico">📊</span> Kurumsal Değerlendirme</span></a></li>
+            <li><a href="#parola" data-action="Parola İşlemleri"><span class="side-menu-left"><span class="side-ico">🔗</span> Parola İşlemleri</span></a></li>
           </ul>
         </div>
       </aside>
@@ -167,7 +167,7 @@
         <div id="dashboardSection">
           <div class="shortcuts-bar">
             <span>Kişisel Kısayollar</span>
-            <span class="shortcuts-gear" id="shortcutGearBtn" title="Kısayol Ayarları">⚙</span>
+            <span class="shortcuts-pencil" id="shortcutGearBtn" title="Kısayol Ayarları">✎</span>
           </div>
 
           <div id="widgetContainer" class="widget-container"></div>
@@ -345,7 +345,7 @@
       </main>
     </div>
 
-    <div class="portal-footer-badge" id="footerBadge">Üniversite Bilgi Yönetim Sistemi</div>
+    <div class="portal-footer-badge" id="footerBadge">Ondokuz Mayıs Üniversitesi</div>
   </div>
 
   <script src="app.js"></script>

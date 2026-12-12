@@ -232,7 +232,15 @@ function renderGradesTable(filterText = "") {
     `;
     gradesTableBody.appendChild(mainTr);
 
-    course.exams.forEach((exam, idx) => {
+    const examRows = Array.isArray(course.exams) && course.exams.length > 0
+      ? course.exams
+      : [
+          { label: "Vize", value: "Girmedi" },
+          { label: "Quiz", value: "Girmedi" },
+          { label: "Final", value: "Girmedi" }
+        ];
+
+    examRows.forEach((exam, idx) => {
       const subTr = document.createElement("tr");
       subTr.className = idx % 2 === 1 ? "exam-row alt" : "exam-row";
       subTr.innerHTML = `

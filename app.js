@@ -1,7 +1,7 @@
 const DEMO_USERS = [
   {
-    username: "20240101",
-    password: "123",
+    username: "24140399",
+    password: "Kubra2004",
     fullName: "ÖĞRENCİ ADI SOYADI"
   }
 ];
@@ -387,7 +387,7 @@ edevletBtn.addEventListener("click", () => {
 helpLink.addEventListener("click", (event) => {
   event.preventDefault();
   clearErrors();
-  authError.textContent = "Demo kullanıcı: 20240101 / 123 (app.js içinden değiştirilebilir).";
+  authError.textContent = "Demo kullanıcı: 24140399 / Kubra2004 (app.js içinden değiştirilebilir).";
 });
 
 toggleSidebarBtn.addEventListener("click", openDrawer);

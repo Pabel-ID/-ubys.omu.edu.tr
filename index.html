@@ -26,7 +26,21 @@
     <main class="login-wrapper">
       <section class="login-card" aria-label="Kullanıcı Girişi">
         <div class="logo-box">
-          <div class="logo-placeholder">ÜNİVERSİTE<br />UBYS</div>
+          <svg class="ubys-logo-svg" viewBox="0 0 140 140" width="112" height="112" role="img" aria-label="ÜBYS Amblem">
+            <defs>
+              <linearGradient id="crestGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#1b365d" />
+                <stop offset="100%" stop-color="#2e6da4" />
+              </linearGradient>
+            </defs>
+            <circle cx="70" cy="70" r="65" fill="#ffffff" stroke="url(#crestGrad)" stroke-width="5" />
+            <circle cx="70" cy="70" r="56" fill="none" stroke="#c59b27" stroke-width="1.8" stroke-dasharray="3 2" />
+            <circle cx="70" cy="70" r="44" fill="#f4f8fc" stroke="#1b365d" stroke-width="2" />
+            <path d="M52 76 L70 50 L88 76 Z" fill="#1b365d" />
+            <circle cx="70" cy="44" r="5" fill="#c59b27" />
+            <text x="70" y="94" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#1b365d" letter-spacing="1">ÜBYS</text>
+            <text x="70" y="106" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="7" font-weight="600" fill="#4a607a">PORTAL</text>
+          </svg>
         </div>
 
         <form id="loginForm" novalidate>

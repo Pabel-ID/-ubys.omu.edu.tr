@@ -78,7 +78,7 @@
     </footer>
   </div>
 
-  <!-- PORTAL / ANA PANEL EKRANI -->
+  <!-- PORTAL / ANA PANEL & DERS NOTLARI EKRANI -->
   <div id="portalView" class="portal-view hidden">
     <header class="portal-topbar">
       <div class="portal-topbar-left">
@@ -109,7 +109,7 @@
 
     <div class="portal-body">
       <!-- Sol Profil & Kişisel Menü -->
-      <aside class="portal-sidebar">
+      <aside class="portal-sidebar" id="portalSidebar">
         <div class="profile-box">
           <button type="button" class="logout-icon-btn" id="logoutBtn" title="Çıkış Yap">⏻</button>
           <div class="profile-avatar" id="profileAvatar">ÖĞ</div>
@@ -145,22 +145,82 @@
         </div>
       </aside>
 
-      <!-- Sağ Ana Widget Alanı -->
+      <!-- Sağ Ana İçerik Alanı -->
       <main class="portal-main">
-        <div class="shortcuts-bar">
-          <span>Kişisel Kısayollar</span>
-          <span class="shortcuts-gear" id="shortcutGearBtn" title="Kısayol Ayarları">⚙</span>
+        <!-- Ana Panel Widget Görünümü -->
+        <div id="dashboardSection">
+          <div class="shortcuts-bar">
+            <span>Kişisel Kısayollar</span>
+            <span class="shortcuts-gear" id="shortcutGearBtn" title="Kısayol Ayarları">⚙</span>
+          </div>
+
+          <div id="widgetContainer" class="widget-container"></div>
+
+          <button type="button" class="add-widget-btn" id="addWidgetBtn">+ Yeni Widget Ekle</button>
         </div>
 
-        <div id="widgetContainer" class="widget-container"></div>
+        <!-- 2026 - Güz Ders & Not Görünümü -->
+        <section id="gradesSection" class="grades-section hidden" aria-label="2026 - Güz Ders ve Notları">
+          <div class="grades-subbar">
+            <button type="button" class="subbar-menu-btn" id="backToDashboardBtn">☰ menü</button>
+            <span class="subbar-chip">🎓 Akademik Program Seçiniz -</span>
+            <span class="subbar-chip">◎ Transkript -</span>
+            <span class="subbar-chip">! Diğer -</span>
+          </div>
 
-        <button type="button" class="add-widget-btn" id="addWidgetBtn">+ Yeni Widget Ekle</button>
+          <div class="grades-workspace">
+            <div class="grades-icon-rail" aria-hidden="true">
+              <span>🏠</span>
+              <span>📄</span>
+              <span>📅</span>
+              <span>☐</span>
+              <span>x²</span>
+              <span>↻</span>
+              <span>⚙</span>
+              <span>❖</span>
+              <span>❖</span>
+              <span class="rail-vertical">Ders İşlemlerim</span>
+            </div>
+
+            <div class="grades-content">
+              <div class="term-header-row">
+                <h2 class="term-title" id="termTitle">2026 - Güz</h2>
+                <input
+                  type="text"
+                  id="courseSearchInput"
+                  class="course-search-input"
+                  placeholder="Derslerin İçinde Ara..."
+                />
+              </div>
+
+              <div class="grades-table-wrap">
+                <table class="grades-table">
+                  <thead>
+                    <tr>
+                      <th>Ders Kodu</th>
+                      <th>Ders Adı</th>
+                      <th>Kredi</th>
+                      <th>AKTS</th>
+                      <th>Dersin Koordinatörü</th>
+                      <th>Devam Durumu</th>
+                      <th>Geçme Notu</th>
+                      <th>HBN</th>
+                      <th>Başarı Durumu</th>
+                      <th>Beceri Bilgisi</th>
+                    </tr>
+                  </thead>
+                  <tbody id="gradesTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
 
         <div id="portalNotice" class="portal-notice hidden"></div>
       </main>
     </div>
 
-    <div class="portal-footer-badge">Üniversite Bilgi Yönetim Sistemi</div>
+    <div class="portal-footer-badge" id="footerBadge">Üniversite Bilgi Yönetim Sistemi</div>
   </div>
 
   <script src="app.js"></script>

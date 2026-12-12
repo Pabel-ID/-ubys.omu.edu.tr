@@ -6,30 +6,92 @@ const DEMO_USERS = [
   }
 ];
 
+// Dersleri ve notları buradan kolayca değiştirebilirsin
+const TERM_LABEL = "2026 - Güz";
+const COURSES_2026_GUZ = [
+  {
+    code: "DERS101",
+    name: "Örnek Ders I",
+    credit: "2,00",
+    ects: "2,00",
+    coordinator: "",
+    attendance: "Devamlı",
+    passingGrade: "0",
+    hbn: "",
+    status: "Durumu\nNetleşmemiş",
+    skill: "",
+    exams: [
+      { label: "Vize", value: "Girmedi" },
+      { label: "Final", value: "Girmedi" }
+    ]
+  },
+  {
+    code: "DERS102",
+    name: "Örnek Ders II",
+    credit: "3,00",
+    ects: "5,00",
+    coordinator: "",
+    attendance: "Devamlı",
+    passingGrade: "0",
+    hbn: "",
+    status: "Durumu\nNetleşmemiş",
+    skill: "",
+    exams: [
+      { label: "Vize", value: "Girmedi" },
+      { label: "Ara Sınav", value: "Girmedi" },
+      { label: "Quiz", value: "Girmedi" },
+      { label: "Final", value: "Girmedi" }
+    ]
+  },
+  {
+    code: "DERS201",
+    name: "Örnek Analiz Dersi",
+    credit: "3,00",
+    ects: "4,00",
+    coordinator: "",
+    attendance: "Devamlı",
+    passingGrade: "0",
+    hbn: "",
+    status: "Durumu\nNetleşmemiş",
+    skill: "",
+    exams: [
+      { label: "Vize", value: "Girmedi" },
+      { label: "Ödev", value: "Girmedi" },
+      { label: "Final", value: "Girmedi" }
+    ]
+  }
+];
+
 const MODULES = [
   {
     title: "ÖĞRENCİ SİSTEMİ",
     expanded: true,
     items: [
-      { label: "- Öğrenci Bilgi Ekranı", target: "ogrenci-bilgi" },
-      { label: "- - Ders İçeriklerim", target: "ders-iceriklerim" },
-      { label: "- - Anketler", target: "anketler" }
+      { label: "- Öğrenci Bilgi Ekranı", target: "dashboard" },
+      { label: "- - Ders İçeriklerim", target: "grades" },
+      { label: "- - Anketler", target: "dashboard" }
     ]
   },
-  { title: "ÖĞRENCİ BİLGİ SİSTEMİ", expanded: false, items: [{ label: "- Not ve Dönem Bilgileri", target: "notlar" }] },
-  { title: "ELEKTRONİK BELGE YÖNETİM SİSTEMİ", expanded: false, items: [{ label: "- Dilekçe İşlemleri", target: "ebys" }] },
-  { title: "AKADEMİK PERFORMANS BİLGİ SİSTEMİ", expanded: false, items: [{ label: "- Akademik Özet", target: "apbs" }] },
-  { title: "BAP İŞLEMLERİ", expanded: false, items: [{ label: "- Proje Başvuruları", target: "bap" }] },
-  { title: "UBYS Akademi", expanded: false, items: [{ label: "- Eğitimlerim", target: "akademi" }] },
-  { title: "AYRILMA / KAYIT SÜREÇ TAKİBİ", expanded: false, items: [{ label: "- Süreç Durumu", target: "surec" }] },
-  { title: "TOPLUMSAL KATKI KOORDİNATÖRLÜĞÜ", expanded: false, items: [{ label: "- Etkinlikler", target: "toplumsal" }] },
-  { title: "BAŞVURU İŞLEMLERİ", expanded: false, items: [{ label: "- Başvurularım", target: "basvuru" }] },
-  { title: "TEKNOLOJİ TRANSFER OFİSİ", expanded: false, items: [{ label: "- TTO Duyurular", target: "tto" }] },
-  { title: "SERTİFİKA/KURS EĞİTİM PROGRAMLARI", expanded: false, items: [{ label: "- Kurslarım", target: "sertifika" }] },
-  { title: "KALİTE YÖNETİM SİSTEMİ", expanded: false, items: [{ label: "- Kalite Belgeleri", target: "kalite" }] },
-  { title: "KURUMSAL DEĞERLENDİRME", expanded: false, items: [{ label: "- Formlar", target: "degerlendirme" }] },
-  { title: "MEZUN YÖNETİM SİSTEMİ", expanded: false, items: [{ label: "- Mezun Bilgileri", target: "mezun" }] },
-  { title: "STRATEJİK YÖNETİM BİLGİ SİSTEMİ", expanded: false, items: [{ label: "- Stratejik Plan", target: "stratejik" }] }
+  {
+    title: "ÖĞRENCİ BİLGİ SİSTEMİ",
+    expanded: true,
+    items: [
+      { label: "- Not ve Dönem Bilgileri", target: "grades" }
+    ]
+  },
+  { title: "ELEKTRONİK BELGE YÖNETİM SİSTEMİ", expanded: false, items: [{ label: "- Dilekçe İşlemleri", target: "dashboard" }] },
+  { title: "AKADEMİK PERFORMANS BİLGİ SİSTEMİ", expanded: false, items: [{ label: "- Akademik Özet", target: "dashboard" }] },
+  { title: "BAP İŞLEMLERİ", expanded: false, items: [{ label: "- Proje Başvuruları", target: "dashboard" }] },
+  { title: "UBYS Akademi", expanded: false, items: [{ label: "- Eğitimlerim", target: "dashboard" }] },
+  { title: "AYRILMA / KAYIT SÜREÇ TAKİBİ", expanded: false, items: [{ label: "- Süreç Durumu", target: "dashboard" }] },
+  { title: "TOPLUMSAL KATKI KOORDİNATÖRLÜĞÜ", expanded: false, items: [{ label: "- Etkinlikler", target: "dashboard" }] },
+  { title: "BAŞVURU İŞLEMLERİ", expanded: false, items: [{ label: "- Başvurularım", target: "dashboard" }] },
+  { title: "TEKNOLOJİ TRANSFER OFİSİ", expanded: false, items: [{ label: "- TTO Duyurular", target: "dashboard" }] },
+  { title: "SERTİFİKA/KURS EĞİTİM PROGRAMLARI", expanded: false, items: [{ label: "- Kurslarım", target: "dashboard" }] },
+  { title: "KALİTE YÖNETİM SİSTEMİ", expanded: false, items: [{ label: "- Kalite Belgeleri", target: "dashboard" }] },
+  { title: "KURUMSAL DEĞERLENDİRME", expanded: false, items: [{ label: "- Formlar", target: "dashboard" }] },
+  { title: "MEZUN YÖNETİM SİSTEMİ", expanded: false, items: [{ label: "- Mezun Bilgileri", target: "dashboard" }] },
+  { title: "STRATEJİK YÖNETİM BİLGİ SİSTEMİ", expanded: false, items: [{ label: "- Stratejik Plan", target: "dashboard" }] }
 ];
 
 const loginView = document.getElementById("loginView");
@@ -56,6 +118,15 @@ const addWidgetBtn = document.getElementById("addWidgetBtn");
 const widgetContainer = document.getElementById("widgetContainer");
 const portalNotice = document.getElementById("portalNotice");
 
+const portalSidebar = document.getElementById("portalSidebar");
+const dashboardSection = document.getElementById("dashboardSection");
+const gradesSection = document.getElementById("gradesSection");
+const gradesTableBody = document.getElementById("gradesTableBody");
+const courseSearchInput = document.getElementById("courseSearchInput");
+const backToDashboardBtn = document.getElementById("backToDashboardBtn");
+const termTitle = document.getElementById("termTitle");
+const footerBadge = document.getElementById("footerBadge");
+
 function getInitials(name) {
   return name
     .split(" ")
@@ -70,6 +141,67 @@ function showNotice(text) {
   portalNotice.classList.remove("hidden");
 }
 
+function switchSection(sectionName) {
+  portalNotice.classList.add("hidden");
+  if (sectionName === "grades") {
+    dashboardSection.classList.add("hidden");
+    portalSidebar.classList.add("hidden");
+    gradesSection.classList.remove("hidden");
+    footerBadge.textContent = "Ders İşlemlerim";
+    renderGradesTable(courseSearchInput.value);
+  } else {
+    gradesSection.classList.add("hidden");
+    portalSidebar.classList.remove("hidden");
+    dashboardSection.classList.remove("hidden");
+    footerBadge.textContent = "Üniversite Bilgi Yönetim Sistemi";
+  }
+}
+
+function renderGradesTable(filterText = "") {
+  termTitle.textContent = TERM_LABEL;
+  const q = filterText.trim().toLowerCase();
+  gradesTableBody.innerHTML = "";
+
+  const filtered = COURSES_2026_GUZ.filter((course) => {
+    if (!q) return true;
+    return (
+      course.code.toLowerCase().includes(q) ||
+      course.name.toLowerCase().includes(q) ||
+      course.coordinator.toLowerCase().includes(q)
+    );
+  });
+
+  filtered.forEach((course) => {
+    const examCount = course.exams.length;
+    const rowSpan = 1 + examCount;
+
+    const mainTr = document.createElement("tr");
+    mainTr.innerHTML = `
+      <td rowspan="${rowSpan}"><a href="#ders-${course.code}" class="course-code-link">🔍 ${course.code}</a></td>
+      <td rowspan="${rowSpan}">${course.name}</td>
+      <td rowspan="${rowSpan}">${course.credit}</td>
+      <td rowspan="${rowSpan}">${course.ects}</td>
+      <td rowspan="${rowSpan}">${course.coordinator}</td>
+      <td><span class="attendance-ok">${course.attendance}</span></td>
+      <td>${course.passingGrade}</td>
+      <td>${course.hbn}</td>
+      <td><span class="status-pending">${course.status.replace(/\n/g, "<br>")}</span></td>
+      <td>${course.skill}</td>
+    `;
+    gradesTableBody.appendChild(mainTr);
+
+    course.exams.forEach((exam, idx) => {
+      const subTr = document.createElement("tr");
+      subTr.className = idx % 2 === 1 ? "exam-subrow alt" : "exam-subrow";
+      subTr.innerHTML = `
+        <td colspan="2" class="exam-label">${exam.label} :</td>
+        <td colspan="3" class="exam-value">${exam.value}</td>
+      `;
+      gradesTableBody.appendChild(subTr);
+    });
+  });
+}
+
 function renderPortal(user) {
   document.body.classList.remove("login-page");
   document.body.classList.add("portal-active");
@@ -78,6 +210,7 @@ function renderPortal(user) {
   portalStudentName.textContent = user.fullName;
   profileAvatar.textContent = getInitials(user.fullName) || "ÖĞ";
   renderModules("");
+  switchSection("dashboard");
 }
 
 function renderLogin() {
@@ -139,7 +272,12 @@ function renderModules(filterText) {
         a.addEventListener("click", (e) => {
           e.preventDefault();
           closeDrawer();
-          showNotice(`"${item.label.replace(/^-+\s*/, "")}" modülü seçildi (3. adımda not/ders ekranı bağlanacak).`);
+          if (item.target === "grades") {
+            switchSection("grades");
+          } else {
+            switchSection("dashboard");
+            showNotice(`"${item.label.replace(/^-+\s*/, "")}" ekranı açıldı.`);
+          }
         });
         subLi.appendChild(a);
         subUl.appendChild(subLi);
@@ -210,6 +348,11 @@ helpLink.addEventListener("click", (event) => {
 toggleSidebarBtn.addEventListener("click", openDrawer);
 closeDrawerBtn.addEventListener("click", closeDrawer);
 drawerBackdrop.addEventListener("click", closeDrawer);
+backToDashboardBtn.addEventListener("click", () => switchSection("dashboard"));
+
+courseSearchInput.addEventListener("input", (e) => {
+  renderGradesTable(e.target.value);
+});
 
 moduleSearchInput.addEventListener("input", (e) => {
   renderModules(e.target.value);

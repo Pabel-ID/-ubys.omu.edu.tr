@@ -524,3 +524,164 @@ body.portal-active {
   .portal-sidebar { border-right: none; border-bottom: 1px solid #e6e6e6; }
   .btn-row { grid-template-columns: 1fr; }
 }
+
+/* 2026 - GÜZ DERS & NOT EKRANI */
+.grades-section {
+  background: #ffffff;
+  border: 1px solid #e2e6ea;
+}
+
+.grades-subbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 6px 10px;
+  background: #f5f7f9;
+  border-bottom: 1px solid #e0e4e8;
+  font-size: 12px;
+}
+
+.subbar-menu-btn {
+  background: #ffffff;
+  border: 1px solid #d0d7de;
+  border-radius: 3px;
+  padding: 4px 8px;
+  font-size: 11px;
+  color: #444444;
+  cursor: pointer;
+}
+
+.subbar-chip {
+  background: #ffffff;
+  border: 1px solid #dce2e8;
+  border-radius: 12px;
+  padding: 3px 10px;
+  font-size: 11px;
+  color: #555555;
+}
+
+.grades-workspace {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  min-height: 460px;
+}
+
+.grades-icon-rail {
+  border-right: 1px solid #e5e9ed;
+  background: #fafbfc;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 4px;
+  font-size: 13px;
+  color: #5a7d95;
+}
+
+.rail-vertical {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 10px;
+  color: #c9302c;
+  margin-top: 12px;
+}
+
+.grades-content {
+  padding: 10px 14px 28px;
+}
+
+.term-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.term-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #222222;
+}
+
+.course-search-input {
+  width: 240px;
+  max-width: 100%;
+  height: 28px;
+  padding: 4px 8px;
+  border: 1px solid #d0d7de;
+  border-radius: 2px;
+  font-size: 12px;
+}
+
+.grades-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.grades-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+  color: #333333;
+}
+
+.grades-table th {
+  text-align: left;
+  font-weight: 700;
+  color: #333333;
+  padding: 7px 6px;
+  border-bottom: 1px solid #d8dee4;
+  white-space: nowrap;
+}
+
+.grades-table td {
+  padding: 6px;
+  border-bottom: 1px solid #eceff2;
+  vertical-align: top;
+}
+
+.course-code-link {
+  color: #2e6da4;
+  text-decoration: none;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.course-code-link:hover {
+  text-decoration: underline;
+}
+
+.attendance-ok {
+  color: #2e7d32;
+  font-weight: 600;
+}
+
+.status-pending {
+  color: #444444;
+  line-height: 1.35;
+}
+
+.exam-subrow td {
+  padding: 4px 6px;
+  background: #fcfcfd;
+  font-size: 11px;
+  color: #333333;
+}
+
+.exam-subrow.alt td {
+  background: #f5f7f9;
+}
+
+.exam-label {
+  text-align: right;
+  font-weight: 700;
+  padding-right: 10px !important;
+  color: #222222;
+}
+
+.exam-value {
+  color: #333333;
+}

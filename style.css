@@ -346,8 +346,6 @@ body.portal-active {
   position: relative;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
   padding-bottom: 12px;
   border-bottom: 1px solid #ececec;
   margin-bottom: 14px;
@@ -364,10 +362,18 @@ body.portal-active {
   cursor: pointer;
 }
 
+.profile-identity-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-right: 22px;
+  margin-bottom: 10px;
+}
+
 .profile-avatar {
-  width: 96px;
-  height: 112px;
-  margin: 4px auto 8px;
+  flex: 0 0 54px;
+  width: 54px;
+  height: 64px;
   border-radius: 50%;
   background: #ffffff;
   border: 2px solid var(--primary-blue);
@@ -375,9 +381,6 @@ body.portal-active {
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  font-weight: 700;
-  color: var(--primary-blue-hover);
-  font-size: 18px;
 }
 
 .profile-avatar-img {
@@ -389,13 +392,13 @@ body.portal-active {
 }
 
 .profile-name {
-  width: 100%;
-  text-align: center;
+  flex: 1;
+  text-align: left;
   font-size: 12px;
   font-weight: 700;
   color: #333333;
-  letter-spacing: 0.4px;
-  margin-bottom: 10px;
+  letter-spacing: 0.3px;
+  margin-bottom: 0;
 }
 
 .role-selector-row {

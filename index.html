@@ -26,7 +26,7 @@
     <main class="login-wrapper">
       <section class="login-card" aria-label="Kullanıcı Girişi">
         <div class="logo-box">
-          <img src="logo.png" alt="Ondokuz Mayıs Üniversitesi Amblemi" class="ubys-logo-img" style="width: 115px; height: auto; object-fit: contain;" />
+          <img src="logo.png" alt="Ondokuz Mayıs Üniversitesi Amblemi" class="ubys-logo-img" />
         </div>
 
         <form id="loginForm" novalidate>
@@ -78,7 +78,7 @@
     </footer>
   </div>
 
-  <!-- PORTAL / ANA PANEL & DERS NOTLARI EKRANI -->
+  <!-- PORTAL / ÖĞRENCİ BİLGİ EKRANI -->
   <div id="portalView" class="portal-view hidden">
     <header class="portal-topbar">
       <div class="portal-topbar-left">
@@ -112,8 +112,8 @@
       <aside class="portal-sidebar" id="portalSidebar">
         <div class="profile-box">
           <button type="button" class="logout-icon-btn" id="logoutBtn" title="Çıkış Yap">⏻</button>
-          <div class="profile-avatar" id="profileAvatar">ÖĞ</div>
-          <div class="profile-name" id="portalStudentName">ÖĞRENCİ ADI SOYADI</div>
+          <div class="profile-avatar" id="profileAvatar">KÜ</div>
+          <div class="profile-name" id="portalStudentName">KÜBRA</div>
           <div class="role-selector-row">
             <select id="roleSelect" class="role-select">
               <option value="ogrenciler">Öğrenciler</option>
@@ -159,13 +159,22 @@
           <button type="button" class="add-widget-btn" id="addWidgetBtn">+ Yeni Widget Ekle</button>
         </div>
 
-        <!-- 2026 - Güz Ders & Not Görünümü -->
-        <section id="gradesSection" class="grades-section hidden" aria-label="2026 - Güz Ders ve Notları">
+        <!-- Öğrenci Bilgi Ekranı: 2026 - Güz Ders & Not Görünümü -->
+        <section id="gradesSection" class="grades-section hidden" aria-label="Öğrenci Bilgi Ekranı - 2026 Güz Ders ve Notları">
           <div class="grades-subbar">
-            <button type="button" class="subbar-menu-btn" id="backToDashboardBtn">☰ menü</button>
-            <span class="subbar-chip">🎓 Akademik Program Seçiniz -</span>
-            <span class="subbar-chip">◎ Transkript -</span>
-            <span class="subbar-chip">! Diğer -</span>
+            <div class="grades-subbar-left">
+              <button type="button" class="subbar-menu-btn" id="backToDashboardBtn">☰ menü</button>
+              <span class="subbar-chip">🎓 Akademik Program Seçiniz -</span>
+              <span class="subbar-chip">◎ Transkript -</span>
+              <span class="subbar-chip">! Diğer -</span>
+            </div>
+            <div class="grades-subbar-right" aria-hidden="true">
+              <span class="subbar-icon-btn">❓</span>
+              <span class="subbar-icon-btn">📅</span>
+              <span class="subbar-icon-btn">🌐</span>
+              <span class="subbar-icon-btn">▦</span>
+              <span class="subbar-icon-btn">🔒</span>
+            </div>
           </div>
 
           <div class="grades-workspace">
@@ -220,7 +229,7 @@
       </main>
     </div>
 
-    <div class="portal-footer-badge" id="footerBadge">Üniversite Bilgi Yönetim Sistemi</div>
+    <div class="portal-footer-badge" id="footerBadge">Ders İşlemlerim</div>
   </div>
 
   <script src="app.js"></script>

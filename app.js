@@ -112,7 +112,7 @@ const MODULES = [
     title: "ÖĞRENCİ SİSTEMİ",
     expanded: true,
     items: [
-      { label: "- Öğrenci Bilgi Ekranı", target: "dashboard" },
+      { label: "- Öğrenci Bilgi Ekranı", target: "grades" },
       { label: "- - Ders İçeriklerim", target: "grades" },
       { label: "- - Anketler", target: "dashboard" }
     ]
@@ -163,6 +163,7 @@ const addWidgetBtn = document.getElementById("addWidgetBtn");
 const widgetContainer = document.getElementById("widgetContainer");
 const portalNotice = document.getElementById("portalNotice");
 
+const portalBody = document.querySelector(".portal-body");
 const portalSidebar = document.getElementById("portalSidebar");
 const dashboardSection = document.getElementById("dashboardSection");
 const gradesSection = document.getElementById("gradesSection");
@@ -191,11 +192,13 @@ function switchSection(sectionName) {
   if (sectionName === "grades") {
     dashboardSection.classList.add("hidden");
     portalSidebar.classList.add("hidden");
+    portalBody.classList.add("grades-fullwidth");
     gradesSection.classList.remove("hidden");
     footerBadge.textContent = "Ders İşlemlerim";
     renderGradesTable(courseSearchInput.value);
   } else {
     gradesSection.classList.add("hidden");
+    portalBody.classList.remove("grades-fullwidth");
     portalSidebar.classList.remove("hidden");
     dashboardSection.classList.remove("hidden");
     footerBadge.textContent = "Üniversite Bilgi Yönetim Sistemi";
@@ -217,16 +220,13 @@ function renderGradesTable(filterText = "") {
   });
 
   filtered.forEach((course) => {
-    const examCount = course.exams.length;
-    const rowSpan = 1 + examCount;
-
     const mainTr = document.createElement("tr");
     mainTr.innerHTML = `
-      <td rowspan="${rowSpan}"><a href="#ders-${course.code}" class="course-code-link">🔍 ${course.code}</a></td>
-      <td rowspan="${rowSpan}">${course.name}</td>
-      <td rowspan="${rowSpan}">${course.credit}</td>
-      <td rowspan="${rowSpan}">${course.ects}</td>
-      <td rowspan="${rowSpan}">${course.coordinator}</td>
+      <td><a href="#ders-${course.code}" class="course-code-link">🔍 ${course.code}</a></td>
+      <td>${course.name}</td>
+      <td>${course.credit}</td>
+      <td>${course.ects}</td>
+      <td>${course.coordinator}</td>
       <td><span class="attendance-ok">${course.attendance}</span></td>
       <td>${course.passingGrade}</td>
       <td>${course.hbn}</td>
@@ -237,10 +237,18 @@ function renderGradesTable(filterText = "") {
 
     course.exams.forEach((exam, idx) => {
       const subTr = document.createElement("tr");
-      subTr.className = idx % 2 === 1 ? "exam-subrow alt" : "exam-subrow";
+      subTr.className = idx % 2 === 1 ? "exam-row alt" : "exam-row";
       subTr.innerHTML = `
-        <td colspan="2" class="exam-label">${exam.label} :</td>
-        <td colspan="3" class="exam-value">${exam.value}</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td class="exam-label-cell">${exam.label} :</td>
+        <td class="exam-value-cell">${exam.value}</td>
+        <td></td>
+        <td></td>
+        <td></td>
       `;
       gradesTableBody.appendChild(subTr);
     });
@@ -253,9 +261,9 @@ function renderPortal(user) {
   loginView.classList.add("hidden");
   portalView.classList.remove("hidden");
   portalStudentName.textContent = user.fullName;
-  profileAvatar.textContent = getInitials(user.fullName) || "ÖĞ";
+  profileAvatar.textContent = getInitials(user.fullName) || "KÜ";
   renderModules("");
-  switchSection("dashboard");
+  switchSection("grades");
 }
 
 function renderLogin() {

@@ -159,8 +159,101 @@
           <button type="button" class="add-widget-btn" id="addWidgetBtn">+ Yeni Widget Ekle</button>
         </div>
 
-        <!-- Öğrenci Bilgi Ekranı: 2026 - Güz Ders & Not Görünümü -->
-        <section id="gradesSection" class="grades-section hidden" aria-label="Öğrenci Bilgi Ekranı - 2026 Güz Ders ve Notları">
+        <!-- ÖĞRENCİ BİLGİ EKRANI (KUTU MENÜ) -->
+        <section id="studentInfoSection" class="grades-section hidden" aria-label="Öğrenci Bilgi Ekranı">
+          <div class="grades-subbar">
+            <div class="grades-subbar-left">
+              <button type="button" class="subbar-menu-btn" id="studentInfoMenuBtn">☰ menü</button>
+              <span class="subbar-chip">🎓 Akademik Program Seçiniz -</span>
+              <span class="subbar-chip">◎ Transkript -</span>
+              <span class="subbar-chip">! Diğer -</span>
+            </div>
+            <div class="grades-subbar-right" aria-hidden="true">
+              <span class="subbar-icon-btn">❓</span>
+              <span class="subbar-icon-btn">📅</span>
+              <span class="subbar-icon-btn">🌐</span>
+              <span class="subbar-icon-btn">▦</span>
+              <span class="subbar-icon-btn">🔒</span>
+            </div>
+          </div>
+
+          <div class="grades-workspace">
+            <div class="grades-icon-rail" aria-hidden="true">
+              <span>🏠</span>
+              <span>📄</span>
+              <span>📅</span>
+              <span>☐</span>
+              <span>x²</span>
+              <span>↻</span>
+              <span>⚙</span>
+              <span>❖</span>
+              <span>❖</span>
+              <span class="rail-vertical">ÖĞRENCİ BİLGİ EKRANI*</span>
+            </div>
+
+            <div class="student-info-content">
+              <div class="program-banner">
+                24140399 - İnsan ve Toplum Bilimleri Fakültesi Dekanlığı - Psikoloji Bölüm Başkanlığı - Psikoloji - Eğitim Dönemi : 5
+              </div>
+
+              <div class="info-tiles-grid">
+                <button type="button" class="info-tile" id="openDerslerimBtn">
+                  <span class="info-tile-icon">📘</span>
+                  <span class="info-tile-label">Derslerim</span>
+                </button>
+                <button type="button" class="info-tile" data-tile="Canlı Derslerim">
+                  <span class="info-tile-icon">🖥️</span>
+                  <span class="info-tile-label">Canlı Derslerim</span>
+                </button>
+                <button type="button" class="info-tile" data-tile="Takvim">
+                  <span class="info-tile-icon">📅</span>
+                  <span class="info-tile-label">Takvim</span>
+                </button>
+                <button type="button" class="info-tile" data-tile="Online Sınav">
+                  <span class="info-tile-icon tile-math">x²</span>
+                  <span class="info-tile-label">Online Sınav</span>
+                </button>
+                <button type="button" class="info-tile" data-tile="Ders Seçimi - Kayıt Yenileme">
+                  <span class="info-tile-icon">🔄</span>
+                  <span class="info-tile-label">Ders Seçimi - Kayıt Yenileme</span>
+                </button>
+
+                <button type="button" class="info-tile" data-tile="Mezun İletişim Sistemine Giriş">
+                  <span class="info-tile-icon">✳️</span>
+                  <span class="info-tile-label">Mezun İletişim Sistemine Giriş</span>
+                </button>
+                <button type="button" class="info-tile" data-tile="ÇAP/YANDAL Başvurusu">
+                  <span class="info-tile-icon">🔀</span>
+                  <span class="info-tile-label">ÇAP/YANDAL Başvurusu</span>
+                </button>
+                <button type="button" class="info-tile" data-tile="Erasmus Başvurusu">
+                  <span class="info-tile-icon">🔀</span>
+                  <span class="info-tile-label">Erasmus Başvurusu</span>
+                </button>
+                <button type="button" class="info-tile" data-tile="Haftalık Ders Programı">
+                  <span class="info-tile-icon">🗓️</span>
+                  <span class="info-tile-label">Haftalık Ders Programı</span>
+                </button>
+
+                <button type="button" class="info-tile" data-tile="Belge Talebi">
+                  <span class="info-tile-icon">🎯</span>
+                  <span class="info-tile-label">Belge Talebi</span>
+                </button>
+                <button type="button" class="info-tile" data-tile="Bütünleşik Yüksek Lisans Başvurusu">
+                  <span class="info-tile-icon">✏️</span>
+                  <span class="info-tile-label">Bütünleşik Yüksek Lisans Başvurusu</span>
+                </button>
+                <button type="button" class="info-tile" data-tile="Öğrenci Dilekçe ve Başvuru İşlemleri">
+                  <span class="info-tile-icon">📄</span>
+                  <span class="info-tile-label">Öğrenci Dilekçe ve Başvuru İşlemleri</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- DERSLERİM / 2026 - GÜZ DERS & NOT GÖRÜNÜMÜ -->
+        <section id="gradesSection" class="grades-section hidden" aria-label="Derslerim - 2026 Güz Ders ve Notları">
           <div class="grades-subbar">
             <div class="grades-subbar-left">
               <button type="button" class="subbar-menu-btn" id="backToDashboardBtn">☰ menü</button>
@@ -229,7 +322,7 @@
       </main>
     </div>
 
-    <div class="portal-footer-badge" id="footerBadge">Ders İşlemlerim</div>
+    <div class="portal-footer-badge" id="footerBadge">ÖĞRENCİ BİLGİ EKRANI*</div>
   </div>
 
   <script src="app.js"></script>

@@ -112,7 +112,7 @@ const MODULES = [
     title: "ÖĞRENCİ SİSTEMİ",
     expanded: true,
     items: [
-      { label: "- Öğrenci Bilgi Ekranı", target: "grades" },
+      { label: "- Öğrenci Bilgi Ekranı", target: "studentInfo" },
       { label: "- - Ders İçeriklerim", target: "grades" },
       { label: "- - Anketler", target: "dashboard" }
     ]
@@ -166,7 +166,10 @@ const portalNotice = document.getElementById("portalNotice");
 const portalBody = document.querySelector(".portal-body");
 const portalSidebar = document.getElementById("portalSidebar");
 const dashboardSection = document.getElementById("dashboardSection");
+const studentInfoSection = document.getElementById("studentInfoSection");
 const gradesSection = document.getElementById("gradesSection");
+const openDerslerimBtn = document.getElementById("openDerslerimBtn");
+const studentInfoMenuBtn = document.getElementById("studentInfoMenuBtn");
 const gradesTableBody = document.getElementById("gradesTableBody");
 const courseSearchInput = document.getElementById("courseSearchInput");
 const backToDashboardBtn = document.getElementById("backToDashboardBtn");
@@ -189,15 +192,22 @@ function showNotice(text) {
 
 function switchSection(sectionName) {
   portalNotice.classList.add("hidden");
-  if (sectionName === "grades") {
-    dashboardSection.classList.add("hidden");
+  dashboardSection.classList.add("hidden");
+  studentInfoSection.classList.add("hidden");
+  gradesSection.classList.add("hidden");
+
+  if (sectionName === "studentInfo") {
+    portalSidebar.classList.add("hidden");
+    portalBody.classList.add("grades-fullwidth");
+    studentInfoSection.classList.remove("hidden");
+    footerBadge.textContent = "ÖĞRENCİ BİLGİ EKRANI*";
+  } else if (sectionName === "grades") {
     portalSidebar.classList.add("hidden");
     portalBody.classList.add("grades-fullwidth");
     gradesSection.classList.remove("hidden");
     footerBadge.textContent = "Ders İşlemlerim";
     renderGradesTable(courseSearchInput.value);
   } else {
-    gradesSection.classList.add("hidden");
     portalBody.classList.remove("grades-fullwidth");
     portalSidebar.classList.remove("hidden");
     dashboardSection.classList.remove("hidden");
@@ -269,8 +279,11 @@ function renderPortal(user) {
 function renderLogin() {
   localStorage.removeItem("ubys_active_user");
   document.body.className = "login-page";
+  studentInfoSection.classList.add("hidden");
   gradesSection.classList.add("hidden");
   dashboardSection.classList.remove("hidden");
+  portalBody.classList.remove("grades-fullwidth");
+  portalSidebar.classList.remove("hidden");
   portalView.classList.add("hidden");
   loginView.classList.remove("hidden");
   closeDrawer();
@@ -327,8 +340,8 @@ function renderModules(filterText) {
         a.addEventListener("click", (e) => {
           e.preventDefault();
           closeDrawer();
-          if (item.target === "grades") {
-            switchSection("grades");
+          if (item.target === "studentInfo" || item.target === "grades") {
+            switchSection(item.target);
           } else {
             switchSection("dashboard");
             showNotice(`"${item.label.replace(/^-+\s*/, "")}" ekranı açıldı.`);
@@ -403,7 +416,15 @@ helpLink.addEventListener("click", (event) => {
 toggleSidebarBtn.addEventListener("click", openDrawer);
 closeDrawerBtn.addEventListener("click", closeDrawer);
 drawerBackdrop.addEventListener("click", closeDrawer);
-backToDashboardBtn.addEventListener("click", () => switchSection("dashboard"));
+studentInfoMenuBtn.addEventListener("click", () => switchSection("dashboard"));
+openDerslerimBtn.addEventListener("click", () => switchSection("grades"));
+backToDashboardBtn.addEventListener("click", () => switchSection("studentInfo"));
+
+document.querySelectorAll(".info-tile[data-tile]").forEach((tile) => {
+  tile.addEventListener("click", () => {
+    showNotice(`"${tile.dataset.tile}" modülü seçildi.`);
+  });
+});
 
 courseSearchInput.addEventListener("input", (e) => {
   renderGradesTable(e.target.value);
@@ -436,5 +457,4 @@ document.querySelectorAll(".side-menu a").forEach((link) => {
   });
 });
 
-localStorage.removeItem("ubys_active_user");
 renderLogin();

@@ -741,7 +741,7 @@ body.portal-active {
 }
 
 /* GİRİŞTEN İTİBAREN HER EKRANDA SABİT ALT BAĞLANTI ÇUBUĞU */
-.global-url-bar {
+.mobile-link-bar {
   position: fixed;
   left: 0;
   right: 0;
@@ -1084,7 +1084,7 @@ body.portal-active {
     grid-template-columns: 1fr;
   }
 
-  .global-url-bar {
+  .mobile-link-bar {
     height: 30px;
     font-size: 12px;
   }

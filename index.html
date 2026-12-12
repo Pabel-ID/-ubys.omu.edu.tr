@@ -124,10 +124,10 @@
             <div class="profile-avatar" id="profileAvatar">
               <img
                 id="studentAvatarImg"
-                src="avatar.svg"
+                src="avatar.jpg"
                 alt="KÜBRA ER"
                 class="profile-avatar-img"
-                onerror="this.onerror=null; this.src='avatar.png';"
+                onerror="if(!this.dataset.f1){this.dataset.f1='1';this.src='avatar.png';}else if(!this.dataset.f2){this.dataset.f2='1';this.src='avatar.svg';}"
               />
             </div>
             <div class="profile-name" id="portalStudentName">KÜBRA ER</div>
@@ -350,6 +350,10 @@
 
   <!-- GİRİŞTEN İTİBAREN HER EKRANDA (ÖZELLİKLE MOBİLDE) ALT BAĞLANTI ÇUBUĞU -->
   <div class="global-url-bar" id="globalUrlBar">-ubys.omu.edu.tr/</div>
+
+  <div class="mobile-link-bar" id="mobileLinkBar">
+    <a href="#ubys-omu" class="mobile-link-text">-ubys.omu.edu.tr/</a>
+  </div>
 
   <script src="app.js"></script>
 </body>

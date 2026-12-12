@@ -267,8 +267,10 @@ function renderPortal(user) {
 }
 
 function renderLogin() {
-  document.body.classList.remove("portal-active");
-  document.body.classList.add("login-page");
+  localStorage.removeItem("ubys_active_user");
+  document.body.className = "login-page";
+  gradesSection.classList.add("hidden");
+  dashboardSection.classList.remove("hidden");
   portalView.classList.add("hidden");
   loginView.classList.remove("hidden");
   closeDrawer();

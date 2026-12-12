@@ -1015,41 +1015,15 @@ body.portal-active {
   border-color: var(--ubys-blue);
 }
 
-.grades-table-wrap {
-  width: 100%;
-  overflow-x: auto;
-}
 
-.grades-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 11px;
-  color: #333333;
-  background: #ffffff;
-}
 
-.grades-table th {
-  text-align: left;
-  font-weight: 700;
-  color: #333333;
-  padding: 7px 6px;
-  border-bottom: 1px solid #d8dee4;
-  background: #ffffff;
-  white-space: nowrap;
-}
 
-.grades-table td {
-  padding: 6px;
-  border-bottom: 1px solid #eceff2;
-  vertical-align: top;
-}
 
-.course-code-link {
-  color: #3b7ea8;
-  text-decoration: none;
-  font-weight: 500;
-  white-space: nowrap;
-}
+
+
+
+
+
 
 .course-code-link:hover {
   text-decoration: underline;
@@ -1131,4 +1105,50 @@ body.portal-active {
   .btn-row {
     grid-template-columns: 1fr;
   }
+}
+
+
+.grades-table-wrap {
+  width: 100%;
+  max-width: 1120px;
+  margin: 8px auto 0;
+  overflow-x: auto;
+  background: #ffffff;
+}
+
+.grades-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  color: #2c3034;
+  background: #ffffff;
+  border: 1px solid #d6dbe0;
+}
+
+.grades-table th {
+  text-align: left;
+  font-weight: 700;
+  color: #1f2328;
+  padding: 10px 12px;
+  border: 1px solid #d6dbe0;
+  background: #ffffff;
+  white-space: nowrap;
+}
+
+.grades-table td {
+  padding: 10px 12px;
+  border: 1px solid #d6dbe0;
+  vertical-align: middle;
+  background: #ffffff;
+}
+
+.course-code-link {
+  color: #2471d8;
+  text-decoration: none;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.course-code-link:hover {
+  text-decoration: underline;
 }

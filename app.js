@@ -263,7 +263,7 @@ function renderPortal(user) {
   portalStudentName.textContent = user.fullName;
   profileAvatar.textContent = getInitials(user.fullName) || "KÜ";
   renderModules("");
-  switchSection("grades");
+  switchSection("dashboard");
 }
 
 function renderLogin() {

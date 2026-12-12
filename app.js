@@ -21,6 +21,7 @@ const COURSES_2026_GUZ = [
     skill: "",
     exams: [
       { label: "Vize", value: "67" },
+      { label: "Quiz", value: "70" },
       { label: "Final", value: "Girmedi" }
     ]
   },
@@ -37,6 +38,7 @@ const COURSES_2026_GUZ = [
     skill: "",
     exams: [
       { label: "Vize", value: "72" },
+      { label: "Quiz", value: "70" },
       { label: "Final", value: "Girmedi" }
     ]
   },
@@ -53,6 +55,7 @@ const COURSES_2026_GUZ = [
     skill: "",
     exams: [
       { label: "Vize", value: "51" },
+      { label: "Quiz", value: "75" },
       { label: "Final", value: "Girmedi" }
     ]
   },
@@ -69,6 +72,7 @@ const COURSES_2026_GUZ = [
     skill: "",
     exams: [
       { label: "Vize", value: "80" },
+      { label: "Quiz", value: "Girmedi" },
       { label: "Final", value: "Girmedi" }
     ]
   },
@@ -85,6 +89,7 @@ const COURSES_2026_GUZ = [
     skill: "",
     exams: [
       { label: "Vize", value: "76" },
+      { label: "Quiz", value: "Girmedi" },
       { label: "Final", value: "Girmedi" }
     ]
   },
@@ -101,6 +106,7 @@ const COURSES_2026_GUZ = [
     skill: "",
     exams: [
       { label: "Vize", value: "82" },
+      { label: "Quiz", value: "Girmedi" },
       { label: "Final", value: "Girmedi" }
     ]
   }
@@ -226,8 +232,7 @@ function renderGradesTable(filterText = "") {
     `;
     gradesTableBody.appendChild(mainTr);
 
-    const onlyExams = course.exams.filter((ex) => ex.label === "Vize" || ex.label === "Final");
-    onlyExams.forEach((exam, idx) => {
+    course.exams.forEach((exam, idx) => {
       const subTr = document.createElement("tr");
       subTr.className = idx % 2 === 1 ? "exam-row alt" : "exam-row";
       subTr.innerHTML = `

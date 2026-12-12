@@ -531,9 +531,9 @@ body.portal-active {
 .profile-header-row {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding-right: 22px;
-  margin-bottom: 12px;
+  padding: 6px 24px 6px 4px;
+  margin-bottom: 10px;
+  min-height: 36px;
 }
 
 .profile-photo-box {

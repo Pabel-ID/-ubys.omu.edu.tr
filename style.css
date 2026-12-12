@@ -829,17 +829,9 @@ body.portal-active {
   background: #ffffff;
 }
 
-.grades-workspace {
-  display: grid;
-  grid-template-columns: 270px 1fr;
-  min-height: 520px;
-}
 
-.omu-nav-drawer {
-  background: #ffffff;
-  border-right: 1px solid #e6eaee;
-  padding: 8px 0 18px;
-}
+
+
 
 .omu-nav-list {
   list-style: none;
@@ -1088,14 +1080,9 @@ body.portal-active {
     grid-template-columns: 1fr;
   }
 
-  .grades-workspace {
-    grid-template-columns: 1fr;
-  }
+  
 
-  .omu-nav-drawer {
-    border-right: none;
-    border-bottom: 1px solid #e6eaee;
-  }
+  
 
   .portal-sidebar {
     border-right: none;
@@ -1151,4 +1138,40 @@ body.portal-active {
 
 .course-code-link:hover {
   text-decoration: underline;
+}
+
+
+.grades-workspace {
+  position: relative;
+  display: block;
+  min-height: 520px;
+  overflow-x: hidden;
+  transform: none;
+}
+
+.omu-nav-drawer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 270px;
+  max-width: 85vw;
+  min-height: 100%;
+  background: #ffffff;
+  border-right: 1px solid #d6dbe0;
+  box-shadow: 4px 0 14px rgba(0, 0, 0, 0.14);
+  padding: 8px 0 18px;
+  z-index: 25;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateX(-8px);
+  transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s ease;
+}
+
+.grades-workspace:hover .omu-nav-drawer,
+.grades-workspace.menu-pinned .omu-nav-drawer {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(0);
 }

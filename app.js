@@ -496,5 +496,28 @@ document.querySelectorAll(".omu-pill-btn").forEach((btn) => {
   });
 });
 
+
+document.querySelectorAll(".grades-workspace").forEach((ws) => {
+  ws.addEventListener("mouseleave", () => {
+    ws.classList.remove("menu-pinned");
+  });
+});
+
+if (studentInfoMenuBtn) {
+  studentInfoMenuBtn.onclick = (e) => {
+    e.preventDefault();
+    const ws = studentInfoSection.querySelector(".grades-workspace");
+    if (ws) ws.classList.toggle("menu-pinned");
+  };
+}
+
+if (backToDashboardBtn) {
+  backToDashboardBtn.onclick = (e) => {
+    e.preventDefault();
+    const ws = gradesSection.querySelector(".grades-workspace");
+    if (ws) ws.classList.toggle("menu-pinned");
+  };
+}
+
 renderGradesTable("");
 renderLogin();

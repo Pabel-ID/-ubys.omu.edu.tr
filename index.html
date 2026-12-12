@@ -7,73 +7,161 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body class="login-page">
-  <header class="top-bar">
-    <button type="button" class="top-menu-btn" id="openInfoBtn" aria-label="Menü">
-      <span></span>
-      <span></span>
-      <span></span>
-      <span class="menu-text">MENU</span>
-    </button>
-    <nav class="top-links">
-      <a href="#hakkimizda" id="aboutLink">Hakkımızda..</a>
-      <a href="#duyurular" id="announcementsLink">Duyurular</a>
-      <button type="button" class="lang-btn" id="langBtn" title="Dil Seçeneği">🌐</button>
-    </nav>
-  </header>
+  <!-- GİRİŞ EKRANI -->
+  <div id="loginView" class="login-view">
+    <header class="top-bar">
+      <button type="button" class="top-menu-btn" id="openInfoBtn" aria-label="Menü">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span class="menu-text">MENU</span>
+      </button>
+      <nav class="top-links">
+        <a href="#hakkimizda" id="aboutLink">Hakkımızda..</a>
+        <a href="#duyurular" id="announcementsLink">Duyurular</a>
+        <button type="button" class="lang-btn" id="langBtn" title="Dil Seçeneği">🌐</button>
+      </nav>
+    </header>
 
-  <main class="login-wrapper">
-    <section class="login-card" aria-label="Kullanıcı Girişi">
-      <div class="logo-box">
-        <div class="logo-placeholder">ÜNİVERSİTE<br />UBYS</div>
+    <main class="login-wrapper">
+      <section class="login-card" aria-label="Kullanıcı Girişi">
+        <div class="logo-box">
+          <div class="logo-placeholder">ÜNİVERSİTE<br />UBYS</div>
+        </div>
+
+        <form id="loginForm" novalidate>
+          <div class="form-group">
+            <label for="username">Kullanıcı Adı</label>
+            <div class="input-wrap">
+              <input type="text" id="username" name="username" placeholder="Kullanıcı Adı" autocomplete="username" />
+              <span class="input-icon user-icon" aria-hidden="true">👤</span>
+            </div>
+            <small class="error-msg" id="usernameError"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="password">Parola</label>
+            <div class="input-wrap">
+              <input type="password" id="password" name="password" placeholder="Parola" autocomplete="current-password" />
+              <span class="input-icon lock-icon" aria-hidden="true">🔒</span>
+            </div>
+            <small class="error-msg" id="passwordError"></small>
+          </div>
+
+          <div class="form-msg" id="authError" role="alert"></div>
+
+          <div class="btn-row">
+            <button type="submit" class="btn btn-login">Giriş</button>
+            <button type="button" class="btn btn-edevlet" id="edevletBtn">
+              <span class="edevlet-badge">e</span>
+              <span>e-Devlet ile Giriş</span>
+            </button>
+          </div>
+
+          <div class="help-row">
+            <a href="#yardim" id="helpLink">Giriş yapamıyor musunuz ?</a>
+          </div>
+
+          <div class="social-row" aria-label="Sosyal Medya">
+            <a href="#instagram" aria-label="Instagram">◎</a>
+            <a href="#facebook" aria-label="Facebook">f</a>
+            <a href="#x" aria-label="X">𝕏</a>
+            <a href="#youtube" aria-label="YouTube">▶</a>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <footer class="bottom-bar">
+      <div class="copyright">Üniversite Bilgi Yönetim Sistemi © 2026 ÜBYS. Tüm Hakları Saklıdır.</div>
+      <a href="#kurumsal-degerlendirme" class="eval-link">Kurumsal Değerlendirme</a>
+    </footer>
+  </div>
+
+  <!-- PORTAL / ANA PANEL EKRANI -->
+  <div id="portalView" class="portal-view hidden">
+    <header class="portal-topbar">
+      <div class="portal-topbar-left">
+        <button type="button" class="portal-hamburger" id="toggleSidebarBtn" aria-label="Menüyü Aç/Kapat">☰</button>
       </div>
+      <div class="portal-topbar-right">
+        <span title="Bildirim">🌐</span>
+        <span title="Takvim">📅</span>
+        <span class="badge-wrap" title="Mesajlar">✉<i class="mini-badge">0</i></span>
+        <span class="badge-wrap" title="Anketler">⚑<i class="mini-badge">0</i></span>
+        <span title="Güvenlik">🔒</span>
+        <span title="Uygulamalar">▦</span>
+      </div>
+    </header>
 
-      <form id="loginForm" novalidate>
-        <div class="form-group">
-          <label for="username">Kullanıcı Adı</label>
-          <div class="input-wrap">
-            <input type="text" id="username" name="username" placeholder="Kullanıcı Adı" autocomplete="username" />
-            <span class="input-icon user-icon" aria-hidden="true">👤</span>
+    <!-- Açılır Sol Modül Menüsü -->
+    <aside id="moduleDrawer" class="module-drawer hidden" aria-label="Sistem Menüsü">
+      <div class="drawer-header">
+        <button type="button" class="drawer-close-btn" id="closeDrawerBtn" aria-label="Menüyü Kapat">☰</button>
+      </div>
+      <div class="drawer-search-wrap">
+        <input type="text" id="moduleSearchInput" class="drawer-search" placeholder="Ara..." />
+        <span class="drawer-search-icon">🔍</span>
+      </div>
+      <ul class="drawer-list" id="moduleList"></ul>
+    </aside>
+    <div id="drawerBackdrop" class="drawer-backdrop hidden"></div>
+
+    <div class="portal-body">
+      <!-- Sol Profil & Kişisel Menü -->
+      <aside class="portal-sidebar">
+        <div class="profile-box">
+          <button type="button" class="logout-icon-btn" id="logoutBtn" title="Çıkış Yap">⏻</button>
+          <div class="profile-avatar" id="profileAvatar">ÖĞ</div>
+          <div class="profile-name" id="portalStudentName">ÖĞRENCİ ADI SOYADI</div>
+          <div class="role-selector-row">
+            <select id="roleSelect" class="role-select">
+              <option value="ogrenciler">Öğrenciler</option>
+              <option value="danisman">Danışman Görünümü</option>
+            </select>
+            <button type="button" class="star-btn" title="Favori">★</button>
           </div>
-          <small class="error-msg" id="usernameError"></small>
         </div>
 
-        <div class="form-group">
-          <label for="password">Parola</label>
-          <div class="input-wrap">
-            <input type="password" id="password" name="password" placeholder="Parola" autocomplete="current-password" />
-            <span class="input-icon lock-icon" aria-hidden="true">🔒</span>
-          </div>
-          <small class="error-msg" id="passwordError"></small>
+        <div class="side-card">
+          <div class="side-card-title">Kişisel</div>
+          <ul class="side-menu">
+            <li><a href="#mesajlar" data-action="Mesajlar">✉ Mesajlar <span class="count-pill">0</span></a></li>
+            <li><a href="#anketler" data-action="Anketler">≡ Anketler <span class="count-pill">0</span></a></li>
+            <li><a href="#hsp-ayar" data-action="Hsp.Ayar">👤 Hsp.Ayar</a></li>
+            <li><a href="#portal-ayarlari" data-action="Kullanıcı Portal Ayarları">⚙ Kullanıcı Portal Ayarları</a></li>
+          </ul>
         </div>
 
-        <div class="form-msg" id="authError" role="alert"></div>
+        <div class="side-card">
+          <div class="side-card-title">Hızlı Linkler</div>
+          <ul class="side-menu">
+            <li><a href="#rehber" data-action="Telefon Rehberi">📞 Telefon Rehberi</a></li>
+            <li><a href="#web" data-action="Web Sayfası">🔗 Web Sayfası</a></li>
+            <li><a href="#destek" data-action="ÜBYS Destek">ⓘ ÜBYS Destek</a></li>
+            <li><a href="#degerlendirme" data-action="Kurumsal Değerlendirme">📊 Kurumsal Değerlendirme</a></li>
+            <li><a href="#parola" data-action="Parola İşlemleri">🔗 Parola İşlemleri</a></li>
+          </ul>
+        </div>
+      </aside>
 
-        <div class="btn-row">
-          <button type="submit" class="btn btn-login">Giriş</button>
-          <button type="button" class="btn btn-edevlet" id="edevletBtn">
-            <span class="edevlet-badge">e</span>
-            <span>e-Devlet ile Giriş</span>
-          </button>
+      <!-- Sağ Ana Widget Alanı -->
+      <main class="portal-main">
+        <div class="shortcuts-bar">
+          <span>Kişisel Kısayollar</span>
+          <span class="shortcuts-gear" id="shortcutGearBtn" title="Kısayol Ayarları">⚙</span>
         </div>
 
-        <div class="help-row">
-          <a href="#yardim" id="helpLink">Giriş yapamıyor musunuz ?</a>
-        </div>
+        <div id="widgetContainer" class="widget-container"></div>
 
-        <div class="social-row" aria-label="Sosyal Medya">
-          <a href="#instagram" aria-label="Instagram">◎</a>
-          <a href="#facebook" aria-label="Facebook">f</a>
-          <a href="#x" aria-label="X">𝕏</a>
-          <a href="#youtube" aria-label="YouTube">▶</a>
-        </div>
-      </form>
-    </section>
-  </main>
+        <button type="button" class="add-widget-btn" id="addWidgetBtn">+ Yeni Widget Ekle</button>
 
-  <footer class="bottom-bar">
-    <div class="copyright">Üniversite Bilgi Yönetim Sistemi © 2026 ÜBYS. Tüm Hakları Saklıdır.</div>
-    <a href="#kurumsal-degerlendirme" class="eval-link">Kurumsal Değerlendirme</a>
-  </footer>
+        <div id="portalNotice" class="portal-notice hidden"></div>
+      </main>
+    </div>
+
+    <div class="portal-footer-badge">Üniversite Bilgi Yönetim Sistemi</div>
+  </div>
 
   <script src="app.js"></script>
 </body>

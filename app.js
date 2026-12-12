@@ -173,6 +173,7 @@ const studentInfoMenuBtn = document.getElementById("studentInfoMenuBtn");
 const gradesTableBody = document.getElementById("gradesTableBody");
 const courseSearchInput = document.getElementById("courseSearchInput");
 const backToDashboardBtn = document.getElementById("backToDashboardBtn");
+const breadcrumbDerslerim = document.getElementById("breadcrumbDerslerim");
 const termTitle = document.getElementById("termTitle");
 const footerBadge = document.getElementById("footerBadge");
 
@@ -206,7 +207,7 @@ function switchSection(sectionName) {
     portalBody.classList.add("grades-fullwidth");
     gradesSection.classList.remove("hidden");
     footerBadge.textContent = "Ders İşlemlerim";
-    renderGradesTable(courseSearchInput.value);
+    renderGradesTable(courseSearchInput ? courseSearchInput.value : "");
   } else {
     portalBody.classList.remove("grades-fullwidth");
     portalSidebar.classList.remove("hidden");
@@ -216,8 +217,9 @@ function switchSection(sectionName) {
 }
 
 function renderGradesTable(filterText = "") {
+  if (!gradesTableBody) return;
   termTitle.textContent = TERM_LABEL;
-  const q = filterText.trim().toLowerCase();
+  const q = (filterText || "").trim().toLowerCase();
   gradesTableBody.innerHTML = "";
 
   const filtered = COURSES_2026_GUZ.filter((course) => {
@@ -416,9 +418,23 @@ helpLink.addEventListener("click", (event) => {
 toggleSidebarBtn.addEventListener("click", openDrawer);
 closeDrawerBtn.addEventListener("click", closeDrawer);
 drawerBackdrop.addEventListener("click", closeDrawer);
-studentInfoMenuBtn.addEventListener("click", () => switchSection("dashboard"));
-openDerslerimBtn.addEventListener("click", () => switchSection("grades"));
-backToDashboardBtn.addEventListener("click", () => switchSection("studentInfo"));
+studentInfoMenuBtn.addEventListener("click", openDrawer);
+
+if (openDerslerimBtn) {
+  openDerslerimBtn.addEventListener("click", (e) => {
+    e.preventDefault();
+    switchSection("grades");
+  });
+}
+
+if (breadcrumbDerslerim) {
+  breadcrumbDerslerim.addEventListener("click", (e) => {
+    e.preventDefault();
+    switchSection("grades");
+  });
+}
+
+backToDashboardBtn.addEventListener("click", openDrawer);
 
 document.querySelectorAll(".info-tile[data-tile]").forEach((tile) => {
   tile.addEventListener("click", () => {
@@ -457,4 +473,5 @@ document.querySelectorAll(".side-menu a").forEach((link) => {
   });
 });
 
+renderGradesTable("");
 renderLogin();

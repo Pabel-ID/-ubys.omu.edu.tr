@@ -21,7 +21,7 @@ const COURSES_2026_GUZ = [
     status: "Durumu\nNetleşmemiş",
     skill: "",
     exams: [
-      { label: "Vize", value: "Girmedi" },
+      { label: "Vize", value: "67" },
       { label: "Final", value: "Girmedi" }
     ]
   },
@@ -37,7 +37,7 @@ const COURSES_2026_GUZ = [
     status: "Durumu\nNetleşmemiş",
     skill: "",
     exams: [
-      { label: "Vize", value: "Girmedi" },
+      { label: "Vize", value: "72" },
       { label: "Final", value: "Girmedi" }
     ]
   },
@@ -53,7 +53,7 @@ const COURSES_2026_GUZ = [
     status: "Durumu\nNetleşmemiş",
     skill: "",
     exams: [
-      { label: "Vize", value: "Girmedi" },
+      { label: "Vize", value: "51" },
       { label: "Final", value: "Girmedi" }
     ]
   },
@@ -69,7 +69,7 @@ const COURSES_2026_GUZ = [
     status: "Durumu\nNetleşmemiş",
     skill: "",
     exams: [
-      { label: "Vize", value: "Girmedi" },
+      { label: "Vize", value: "80" },
       { label: "Final", value: "Girmedi" }
     ]
   },
@@ -85,7 +85,7 @@ const COURSES_2026_GUZ = [
     status: "Durumu\nNetleşmemiş",
     skill: "",
     exams: [
-      { label: "Vize", value: "Girmedi" },
+      { label: "Vize", value: "76" },
       { label: "Final", value: "Girmedi" }
     ]
   },
@@ -101,7 +101,7 @@ const COURSES_2026_GUZ = [
     status: "Durumu\nNetleşmemiş",
     skill: "",
     exams: [
-      { label: "Vize", value: "Girmedi" },
+      { label: "Vize", value: "82" },
       { label: "Final", value: "Girmedi" }
     ]
   }

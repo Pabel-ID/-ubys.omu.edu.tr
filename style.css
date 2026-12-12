@@ -2,6 +2,8 @@
   --ubys-blue: #367eb6;
   --ubys-blue-hover: #2c6a9b;
   --ubys-blue-deep: #225680;
+  --ubys-navy: #1b3664;
+  --ubys-crimson: #c2185b;
   --ubys-red: #d9534f;
   --ubys-red-hover: #c9302c;
   --ubys-text: #333333;
@@ -528,13 +530,43 @@ body.portal-active {
   color: #b52b27;
 }
 
+.profile-header-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 24px 6px 2px;
+  margin-bottom: 12px;
+}
 
+.profile-oval-frame {
+  flex: 0 0 58px;
+  width: 58px;
+  height: 76px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
 
+.profile-oval-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
 
-
-
-
-
+.profile-name {
+  flex: 1;
+  font-size: 13px;
+  font-weight: 700;
+  color: #3c4043;
+  letter-spacing: 0.2px;
+  text-align: left;
+  white-space: nowrap;
+}
 
 .role-selector-row {
   display: flex;
@@ -718,11 +750,11 @@ body.portal-active {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  padding: 6px 10px;
-  background: var(--ubys-bg-soft);
-  border-bottom: 1px solid #e0e4e8;
-  font-size: 12px;
+  gap: 14px;
+  padding: 10px 14px;
+  background: #ffffff;
+  border-bottom: 1px solid #e5e9ed;
+  font-size: 13px;
   overflow-x: auto;
 }
 
@@ -731,7 +763,7 @@ body.portal-active {
   align-items: center;
   flex-wrap: nowrap;
   white-space: nowrap;
-  gap: 8px;
+  gap: 18px;
 }
 
 .grades-subbar-right {
@@ -765,55 +797,127 @@ body.portal-active {
   background: #f8fafc;
 }
 
-.subbar-chip {
+.omu-pill-btn {
   flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: none;
+  padding: 2px 4px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ubys-navy);
+  cursor: pointer;
+}
+
+.omu-pill-btn:hover {
+  opacity: 0.85;
+}
+
+.omu-circle-ico {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1.5px solid var(--ubys-navy);
+  color: var(--ubys-navy);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
   background: #ffffff;
-  border: 1px solid #dce2e8;
-  border-radius: 12px;
-  padding: 3px 10px;
-  font-size: 11px;
-  color: #444444;
 }
 
 .grades-workspace {
   display: grid;
-  grid-template-columns: 32px 1fr;
+  grid-template-columns: 270px 1fr;
   min-height: 520px;
 }
 
-.grades-icon-rail {
-  border-right: 1px solid #e5e9ed;
-  background: #fafbfc;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  padding: 10px 4px;
-  font-size: 13px;
-  color: #5a7d95;
+.omu-nav-drawer {
+  background: #ffffff;
+  border-right: 1px solid #e6eaee;
+  padding: 8px 0 18px;
 }
 
-.rail-vertical {
-  writing-mode: vertical-rl;
-  transform: rotate(180deg);
-  font-size: 10px;
-  color: var(--ubys-red-hover);
-  margin-top: 14px;
-  white-space: nowrap;
+.omu-nav-list {
+  list-style: none;
+}
+
+.omu-nav-item {
+  width: 100%;
+  background: #ffffff;
+  border: none;
+  border-left: 4px solid transparent;
+  padding: 13px 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 500;
+  color: #4f565d;
+  cursor: pointer;
+}
+
+.omu-nav-item:hover {
+  background: #f7f9fb;
+}
+
+.omu-nav-item.active {
+  background: #e9eef4;
+  border-left-color: var(--ubys-navy);
+  color: #333940;
+  font-weight: 600;
+}
+
+.omu-nav-ico {
+  width: 20px;
+  text-align: center;
+  font-size: 15px;
+  color: #656d76;
+  flex-shrink: 0;
+}
+
+.omu-nav-item.active .omu-nav-ico {
+  color: var(--ubys-navy);
 }
 
 .student-info-content {
-  padding: 12px 16px 36px;
+  padding: 0 0 36px;
   background: #ffffff;
 }
 
-.program-banner {
-  font-size: 11px;
-  font-weight: 700;
-  color: #4f81bd;
-  padding-bottom: 12px;
-  margin-bottom: 18px;
-  border-bottom: 1px solid #e5e9ed;
+.omu-program-strip {
+  background: #f3f4f6;
+  border-bottom: 1px solid #e3e6ea;
+  padding: 10px 14px;
+  font-size: 12px;
+  line-height: 1.45;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.omu-program-text {
+  color: var(--ubys-crimson);
+  font-weight: 600;
+}
+
+.omu-program-link {
+  color: #555b62;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.omu-program-link:hover {
+  text-decoration: underline;
+}
+
+.omu-program-sep {
+  color: #777d84;
 }
 
 .info-tiles-grid {
@@ -822,7 +926,8 @@ body.portal-active {
   justify-content: center;
   gap: 14px;
   max-width: 960px;
-  margin: 0 auto;
+  margin: 18px auto 0;
+  padding: 0 14px;
 }
 
 .info-tile {
@@ -868,44 +973,12 @@ body.portal-active {
 }
 
 .grades-content {
-  padding: 8px 14px 36px;
+  padding: 0 14px 36px;
   background: #ffffff;
 }
 
-.grades-breadcrumb {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 6px;
-  padding-bottom: 8px;
-  margin-bottom: 10px;
-  border-bottom: 1px solid #e5e9ed;
-  font-size: 11px;
-}
-
-.breadcrumb-program {
-  font-weight: 700;
-  color: #4f81bd;
-  margin-right: 4px;
-}
-
-.breadcrumb-link {
-  color: #666666;
-  text-decoration: none;
-  font-size: 11px;
-}
-
-.breadcrumb-link.active {
-  color: #333333;
-  font-weight: 500;
-}
-
-.breadcrumb-link:hover {
-  text-decoration: underline;
-}
-
-.breadcrumb-sep {
-  color: #999999;
+.grades-content .omu-program-strip {
+  margin: 0 -14px 10px;
 }
 
 .term-header-row {
@@ -1041,6 +1114,15 @@ body.portal-active {
     grid-template-columns: 1fr;
   }
 
+  .grades-workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .omu-nav-drawer {
+    border-right: none;
+    border-bottom: 1px solid #e6eaee;
+  }
+
   .portal-sidebar {
     border-right: none;
     border-bottom: 1px solid #e5e8eb;
@@ -1049,43 +1131,4 @@ body.portal-active {
   .btn-row {
     grid-template-columns: 1fr;
   }
-}
-
-
-.profile-header-row {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 6px 24px 6px 2px;
-  margin-bottom: 12px;
-}
-
-.profile-oval-frame {
-  flex: 0 0 58px;
-  width: 58px;
-  height: 76px;
-  border-radius: 50%;
-  overflow: hidden;
-  background: #ffffff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.profile-oval-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center top;
-  display: block;
-}
-
-.profile-name {
-  flex: 1;
-  font-size: 13px;
-  font-weight: 700;
-  color: #3c4043;
-  letter-spacing: 0.2px;
-  text-align: left;
-  white-space: nowrap;
 }

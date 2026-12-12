@@ -129,7 +129,6 @@
                 src="avatar.png"
                 alt="KÜBRA ER"
                 class="profile-oval-img"
-                
               />
             </div>
             <div class="profile-name" id="portalStudentName">KÜBRA ER</div>
@@ -184,9 +183,9 @@
           <div class="grades-subbar">
             <div class="grades-subbar-left">
               <button type="button" class="subbar-menu-btn" id="studentInfoMenuBtn">☰ menü</button>
-              <span class="subbar-chip">🎓 Akademik Program Seçiniz -</span>
-              <span class="subbar-chip">◎ Transkript -</span>
-              <span class="subbar-chip">! Diğer -</span>
+              <button type="button" class="omu-pill-btn"><span class="omu-circle-ico">🎓</span><span>Akademik Program Seçiniz -</span></button>
+              <button type="button" class="omu-pill-btn"><span class="omu-circle-ico">👁</span><span>Transkript -</span></button>
+              <button type="button" class="omu-pill-btn"><span class="omu-circle-ico">⋮</span><span>Diğer -</span></button>
             </div>
             <div class="grades-subbar-right" aria-hidden="true">
               <span class="subbar-icon-btn">❓</span>
@@ -198,22 +197,26 @@
           </div>
 
           <div class="grades-workspace">
-            <div class="grades-icon-rail" aria-hidden="true">
-              <span>🏠</span>
-              <span>📄</span>
-              <span>📅</span>
-              <span>☐</span>
-              <span>x²</span>
-              <span>↻</span>
-              <span>⚙</span>
-              <span>❖</span>
-              <span>❖</span>
-              <span class="rail-vertical">ÖĞRENCİ BİLGİ EKRANI*</span>
-            </div>
+            <aside class="omu-nav-drawer" aria-label="Öğrenci Menü">
+              <ul class="omu-nav-list">
+                <li><button type="button" class="omu-nav-item" data-nav="dashboard"><span class="omu-nav-ico">⌂</span><span>Öğrenci Giriş Ekranı</span></button></li>
+                <li><button type="button" class="omu-nav-item active" data-nav="grades"><span class="omu-nav-ico">📖</span><span>Derslerim</span></button></li>
+                <li><button type="button" class="omu-nav-item" data-nav="Takvim"><span class="omu-nav-ico">📅</span><span>Takvim</span></button></li>
+                <li><button type="button" class="omu-nav-item" data-nav="Canlı Derslerim"><span class="omu-nav-ico">💻</span><span>Canlı Derslerim</span></button></li>
+                <li><button type="button" class="omu-nav-item" data-nav="Sınavlarım"><span class="omu-nav-ico">x¹</span><span>Sınavlarım</span></button></li>
+                <li><button type="button" class="omu-nav-item" data-nav="Ders Seçimi - Kayıt Yenileme"><span class="omu-nav-ico">↻</span><span>Ders Seçimi - Kayıt Yenileme</span></button></li>
+                <li><button type="button" class="omu-nav-item" data-nav="Mezun İletişim Sistemine Giriş"><span class="omu-nav-ico">✳</span><span>Mezun İletişim Sistemine Giriş</span></button></li>
+                <li><button type="button" class="omu-nav-item" data-nav="Erasmus Başvurusu"><span class="omu-nav-ico">⑂</span><span>Erasmus Başvurusu</span></button></li>
+                <li><button type="button" class="omu-nav-item" data-nav="ÇAP/YANDAL Başvurusu"><span class="omu-nav-ico">⑂</span><span>ÇAP/YANDAL Başvurusu</span></button></li>
+              </ul>
+            </aside>
 
             <div class="student-info-content">
-              <div class="program-banner">
-                24140399 - İnsan ve Toplum Bilimleri Fakültesi Dekanlığı - Psikoloji Bölüm Başkanlığı - Psikoloji - Eğitim Dönemi : 5
+              <div class="omu-program-strip">
+                <span class="omu-program-text">24140399 - İnsan ve Toplum Bilimleri Fakültesi - Psikoloji Bölümü - Psikoloji - Eğitim Dönemi : 5</span>
+                <a href="#derslerim" class="omu-program-link" id="openDerslerimFromInfo">Derslerim</a>
+                <span class="omu-program-sep">/</span>
+                <a href="#yil-donem" class="omu-program-link">Yıl Dönem -</a>
               </div>
 
               <div class="info-tiles-grid">
@@ -229,9 +232,9 @@
                   <span class="info-tile-icon">📅</span>
                   <span class="info-tile-label">Takvim</span>
                 </button>
-                <button type="button" class="info-tile" data-tile="Online Sınav">
+                <button type="button" class="info-tile" data-tile="Sınavlarım">
                   <span class="info-tile-icon tile-math">x²</span>
-                  <span class="info-tile-label">Online Sınav</span>
+                  <span class="info-tile-label">Sınavlarım</span>
                 </button>
                 <button type="button" class="info-tile" data-tile="Ders Seçimi - Kayıt Yenileme">
                   <span class="info-tile-icon">🔄</span>
@@ -277,9 +280,9 @@
           <div class="grades-subbar">
             <div class="grades-subbar-left">
               <button type="button" class="subbar-menu-btn" id="backToDashboardBtn">☰ menü</button>
-              <span class="subbar-chip">🎓 Akademik Program Seçiniz -</span>
-              <span class="subbar-chip">◎ Transkript -</span>
-              <span class="subbar-chip">! Diğer -</span>
+              <button type="button" class="omu-pill-btn"><span class="omu-circle-ico">🎓</span><span>Akademik Program Seçiniz -</span></button>
+              <button type="button" class="omu-pill-btn"><span class="omu-circle-ico">👁</span><span>Transkript -</span></button>
+              <button type="button" class="omu-pill-btn"><span class="omu-circle-ico">⋮</span><span>Diğer -</span></button>
             </div>
             <div class="grades-subbar-right" aria-hidden="true">
               <span class="subbar-icon-btn">❓</span>
@@ -291,25 +294,26 @@
           </div>
 
           <div class="grades-workspace">
-            <div class="grades-icon-rail" aria-hidden="true">
-              <span>🏠</span>
-              <span>📄</span>
-              <span>📅</span>
-              <span>☐</span>
-              <span>x²</span>
-              <span>↻</span>
-              <span>⚙</span>
-              <span>❖</span>
-              <span>❖</span>
-              <span class="rail-vertical">Ders İşlemlerim</span>
-            </div>
+            <aside class="omu-nav-drawer" aria-label="Derslerim Menü">
+              <ul class="omu-nav-list">
+                <li><button type="button" class="omu-nav-item" data-nav="dashboard"><span class="omu-nav-ico">⌂</span><span>Öğrenci Giriş Ekranı</span></button></li>
+                <li><button type="button" class="omu-nav-item active" data-nav="grades"><span class="omu-nav-ico">📖</span><span>Derslerim</span></button></li>
+                <li><button type="button" class="omu-nav-item" data-nav="Takvim"><span class="omu-nav-ico">📅</span><span>Takvim</span></button></li>
+                <li><button type="button" class="omu-nav-item" data-nav="Canlı Derslerim"><span class="omu-nav-ico">💻</span><span>Canlı Derslerim</span></button></li>
+                <li><button type="button" class="omu-nav-item" data-nav="Sınavlarım"><span class="omu-nav-ico">x¹</span><span>Sınavlarım</span></button></li>
+                <li><button type="button" class="omu-nav-item" data-nav="Ders Seçimi - Kayıt Yenileme"><span class="omu-nav-ico">↻</span><span>Ders Seçimi - Kayıt Yenileme</span></button></li>
+                <li><button type="button" class="omu-nav-item" data-nav="Mezun İletişim Sistemine Giriş"><span class="omu-nav-ico">✳</span><span>Mezun İletişim Sistemine Giriş</span></button></li>
+                <li><button type="button" class="omu-nav-item" data-nav="Erasmus Başvurusu"><span class="omu-nav-ico">⑂</span><span>Erasmus Başvurusu</span></button></li>
+                <li><button type="button" class="omu-nav-item" data-nav="ÇAP/YANDAL Başvurusu"><span class="omu-nav-ico">⑂</span><span>ÇAP/YANDAL Başvurusu</span></button></li>
+              </ul>
+            </aside>
 
             <div class="grades-content">
-              <div class="grades-breadcrumb">
-                <span class="breadcrumb-program">24140399 - İnsan ve Toplum Bilimleri Fakültesi Dekanlığı - Psikoloji Bölüm Başkanlığı - Psikoloji - Eğitim Dönemi : 5</span>
-                <a href="#derslerim" class="breadcrumb-link active" id="breadcrumbDerslerim">Derslerim</a>
-                <span class="breadcrumb-sep">/</span>
-                <a href="#yil-donem" class="breadcrumb-link" id="breadcrumbYilDonem">Yıl Dönem -</a>
+              <div class="omu-program-strip">
+                <span class="omu-program-text">24140399 - İnsan ve Toplum Bilimleri Fakültesi - Psikoloji Bölümü - Psikoloji - Eğitim Dönemi : 5</span>
+                <a href="#derslerim" class="omu-program-link" id="breadcrumbDerslerim">Derslerim</a>
+                <span class="omu-program-sep">/</span>
+                <a href="#yil-donem" class="omu-program-link" id="breadcrumbYilDonem">Yıl Dönem -</a>
               </div>
 
               <div class="term-header-row">

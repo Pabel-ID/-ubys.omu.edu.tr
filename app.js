@@ -470,5 +470,31 @@ document.querySelectorAll(".side-menu a").forEach((link) => {
   });
 });
 
+
+const openDerslerimFromInfo = document.getElementById("openDerslerimFromInfo");
+if (openDerslerimFromInfo) {
+  openDerslerimFromInfo.addEventListener("click", (e) => {
+    e.preventDefault();
+    switchSection("grades");
+  });
+}
+
+document.querySelectorAll(".omu-nav-item").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const target = btn.dataset.nav;
+    if (target === "dashboard" || target === "grades" || target === "studentInfo") {
+      switchSection(target);
+    } else {
+      showNotice(`"${target}" ekranı seçildi.`);
+    }
+  });
+});
+
+document.querySelectorAll(".omu-pill-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    showNotice(`"${btn.textContent.trim()}" menüsü açıldı.`);
+  });
+});
+
 renderGradesTable("");
 renderLogin();

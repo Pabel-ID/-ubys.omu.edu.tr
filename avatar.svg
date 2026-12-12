@@ -1,37 +1,32 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 300" width="240" height="300">
   <defs>
-    <clipPath id="selfieClip">
-      <ellipse cx="120" cy="150" rx="94" ry="130"/>
-    </clipPath>
-    <linearGradient id="bgNight" x1="0" y1="0" x2="1" y2="1">
+    <linearGradient id="bgNight2" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#1b1429"/>
       <stop offset="45%" stop-color="#121118"/>
       <stop offset="100%" stop-color="#09090d"/>
     </linearGradient>
-    <radialGradient id="warmSkin" cx="46%" cy="46%" r="58%">
+    <radialGradient id="warmSkin2" cx="46%" cy="46%" r="58%">
       <stop offset="0%" stop-color="#f2cbb8"/>
       <stop offset="72%" stop-color="#dfad99"/>
       <stop offset="100%" stop-color="#c68f7b"/>
     </radialGradient>
   </defs>
-  <g clip-path="url(#selfieClip)">
-    <rect width="240" height="300" fill="url(#bgNight)"/>
-    <rect x="18" y="16" width="96" height="44" rx="4" fill="#2c2046" opacity="0.75"/>
-    <line x1="115" y1="0" x2="45" y2="120" stroke="#23202c" stroke-width="6"/>
-    <path d="M46 132 C48 64, 198 68, 202 146 C206 206, 200 256, 184 294 L52 294 C34 244, 36 184, 46 132 Z" fill="#0d0c10"/>
-    <path d="M52 296 C62 224, 96 206, 134 210 C166 214, 188 242, 194 296 Z" fill="#09090c"/>
-    <ellipse cx="116" cy="154" rx="47" ry="59" transform="rotate(-12 116 154)" fill="url(#warmSkin)"/>
-    <path d="M72 132 C80 84, 152 82, 166 134 C154 108, 134 98, 110 100 C90 102, 78 114, 72 132 Z" fill="#0d0c10"/>
-    <path d="M154 112 C178 134, 192 178, 194 248 L166 248 C166 196, 158 152, 146 122 Z" fill="#0d0c10"/>
-    <path d="M74 128 C66 154, 68 184, 76 212 L86 206 C80 180, 80 154, 84 134 Z" fill="#0d0c10"/>
-    <path d="M84 136 Q98 128 110 134" stroke="#1e1514" stroke-width="3.4" fill="none" stroke-linecap="round"/>
-    <path d="M124 132 Q137 125 149 131" stroke="#1e1514" stroke-width="3.2" fill="none" stroke-linecap="round"/>
-    <path d="M89 147 Q98 142 107 146" stroke="#241815" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-    <circle cx="98" cy="148" r="3.4" fill="#231612"/>
-    <path d="M126 144 Q135 139 144 143" stroke="#241815" stroke-width="2.1" fill="none" stroke-linecap="round"/>
-    <circle cx="135" cy="145" r="3.2" fill="#231612"/>
-    <path d="M114 143 L108 166 Q112 170 118 167" stroke="#b9806d" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-    <path d="M97 182 Q112 178 127 180 Q114 194 97 182 Z" fill="#c77670"/>
-    <path d="M98 182 Q112 184 126 180" stroke="#964c48" stroke-width="1.4" fill="none"/>
-  </g>
+  <rect width="240" height="300" fill="url(#bgNight2)"/>
+  <rect x="18" y="16" width="96" height="44" rx="4" fill="#2c2046" opacity="0.75"/>
+  <line x1="115" y1="0" x2="45" y2="120" stroke="#23202c" stroke-width="6"/>
+  <path d="M46 132 C48 64, 198 68, 202 146 C206 206, 200 256, 184 294 L52 294 C34 244, 36 184, 46 132 Z" fill="#0d0c10"/>
+  <path d="M52 296 C62 224, 96 206, 134 210 C166 214, 188 242, 194 296 Z" fill="#09090c"/>
+  <ellipse cx="116" cy="154" rx="47" ry="59" transform="rotate(-12 116 154)" fill="url(#warmSkin2)"/>
+  <path d="M72 132 C80 84, 152 82, 166 134 C154 108, 134 98, 110 100 C90 102, 78 114, 72 132 Z" fill="#0d0c10"/>
+  <path d="M154 112 C178 134, 192 178, 194 248 L166 248 C166 196, 158 152, 146 122 Z" fill="#0d0c10"/>
+  <path d="M74 128 C66 154, 68 184, 76 212 L86 206 C80 180, 80 154, 84 134 Z" fill="#0d0c10"/>
+  <path d="M84 136 Q98 128 110 134" stroke="#1e1514" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+  <path d="M124 132 Q137 125 149 131" stroke="#1e1514" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+  <path d="M89 147 Q98 142 107 146" stroke="#241815" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+  <circle cx="98" cy="148" r="3.4" fill="#231612"/>
+  <path d="M126 144 Q135 139 144 143" stroke="#241815" stroke-width="2.1" fill="none" stroke-linecap="round"/>
+  <circle cx="135" cy="145" r="3.2" fill="#231612"/>
+  <path d="M114 143 L108 166 Q112 170 118 167" stroke="#b9806d" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+  <path d="M97 182 Q112 178 127 180 Q114 194 97 182 Z" fill="#c77670"/>
+  <path d="M98 182 Q112 184 126 180" stroke="#964c48" stroke-width="1.4" fill="none"/>
 </svg>

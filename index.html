@@ -3,8 +3,6 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="apple-mobile-web-app-title" content="-ubys.omu.edu.tr/" />
-  <meta name="application-name" content="-ubys.omu.edu.tr/" />
   <title>-ubys.omu.edu.tr/</title>
   <link rel="stylesheet" href="style.css" />
 </head>
@@ -82,7 +80,7 @@
 
     <footer class="bottom-bar">
       <div class="copyright">Ondokuz Mayıs Üniversitesi © 2026 ÜBYS. Tüm Hakları Saklıdır.</div>
-      <a href="#kurumsal-degerlendirme" class="eval-link">Kurumsal Değerlendirme</a>
+      <a href="#ubys-omu" class="eval-link">-ubys.omu.edu.tr/</a>
     </footer>
   </div>
 
@@ -121,12 +119,12 @@
         <div class="profile-box">
           <button type="button" class="logout-icon-btn" id="logoutBtn" title="Çıkış Yap">⏻</button>
           <div class="profile-header-row">
-            <div class="profile-avatar" id="profileAvatar">
+            <div class="profile-photo-box" id="profileAvatar">
               <img
                 id="studentAvatarImg"
                 src="avatar.jpg"
                 alt="KÜBRA ER"
-                class="profile-avatar-img"
+                class="profile-photo-img"
                 onerror="if(!this.dataset.f1){this.dataset.f1='1';this.src='avatar.png';}else if(!this.dataset.f2){this.dataset.f2='1';this.src='avatar.svg';}"
               />
             </div>
@@ -346,13 +344,10 @@
         <div id="portalNotice" class="portal-notice hidden"></div>
       </main>
     </div>
-  </div>
 
-  <!-- GİRİŞTEN İTİBAREN HER EKRANDA (ÖZELLİKLE MOBİLDE) ALT BAĞLANTI ÇUBUĞU -->
-  <div class="global-url-bar" id="globalUrlBar">-ubys.omu.edu.tr/</div>
-
-  <div class="mobile-link-bar" id="mobileLinkBar">
-    <a href="#ubys-omu" class="mobile-link-text">-ubys.omu.edu.tr/</a>
+    <footer class="portal-footer">
+      <a href="#ubys-omu" class="portal-footer-link">-ubys.omu.edu.tr/</a>
+    </footer>
   </div>
 
   <script src="app.js"></script>

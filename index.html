@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Üniversite Bilgi Yönetim Sistemi</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="login-page">
+  <header class="top-bar">
+    <button type="button" class="top-menu-btn" id="openInfoBtn" aria-label="Menü">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span class="menu-text">MENU</span>
+    </button>
+    <nav class="top-links">
+      <a href="#hakkimizda" id="aboutLink">Hakkımızda..</a>
+      <a href="#duyurular" id="announcementsLink">Duyurular</a>
+      <button type="button" class="lang-btn" id="langBtn" title="Dil Seçeneği">🌐</button>
+    </nav>
+  </header>
+
+  <main class="login-wrapper">
+    <section class="login-card" aria-label="Kullanıcı Girişi">
+      <div class="logo-box">
+        <div class="logo-placeholder">ÜNİVERSİTE<br />UBYS</div>
+      </div>
+
+      <form id="loginForm" novalidate>
+        <div class="form-group">
+          <label for="username">Kullanıcı Adı</label>
+          <div class="input-wrap">
+            <input type="text" id="username" name="username" placeholder="Kullanıcı Adı" autocomplete="username" />
+            <span class="input-icon user-icon" aria-hidden="true">👤</span>
+          </div>
+          <small class="error-msg" id="usernameError"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Parola</label>
+          <div class="input-wrap">
+            <input type="password" id="password" name="password" placeholder="Parola" autocomplete="current-password" />
+            <span class="input-icon lock-icon" aria-hidden="true">🔒</span>
+          </div>
+          <small class="error-msg" id="passwordError"></small>
+        </div>
+
+        <div class="form-msg" id="authError" role="alert"></div>
+
+        <div class="btn-row">
+          <button type="submit" class="btn btn-login">Giriş</button>
+          <button type="button" class="btn btn-edevlet" id="edevletBtn">
+            <span class="edevlet-badge">e</span>
+            <span>e-Devlet ile Giriş</span>
+          </button>
+        </div>
+
+        <div class="help-row">
+          <a href="#yardim" id="helpLink">Giriş yapamıyor musunuz ?</a>
+        </div>
+
+        <div class="social-row" aria-label="Sosyal Medya">
+          <a href="#instagram" aria-label="Instagram">◎</a>
+          <a href="#facebook" aria-label="Facebook">f</a>
+          <a href="#x" aria-label="X">𝕏</a>
+          <a href="#youtube" aria-label="YouTube">▶</a>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="bottom-bar">
+    <div class="copyright">Üniversite Bilgi Yönetim Sistemi © 2026 ÜBYS. Tüm Hakları Saklıdır.</div>
+    <a href="#kurumsal-degerlendirme" class="eval-link">Kurumsal Değerlendirme</a>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
